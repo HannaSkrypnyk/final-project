@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="de">
+<!--
+=======================================================================
+  ПРЕЗЕНТАЦІЯ: YizhaPoruch — АНАЛІЗ СЕРВІСУ ДОСТАВКИ ЇЖІ 2024–2025
+  Мова презентації: німецька. Мова коментарів: українська.
+  Усі цифри вже вписані з вашого проєкту. Місця, які ви заповнюєте
+  самі, позначені символом ⟦ ⟧ (їх лише кілька).
+=======================================================================
+
+  ЯК З ЦИМ ПРАЦЮВАТИ (прочитайте один раз)
+
+  1. ЧИМ ВІДКРИТИ ДЛЯ ПЕРЕГЛЯДУ
+     Двічі клацніть на файлі, він відкриється у браузері
+     (Chrome, Edge, Firefox, Safari). Інтернет потрібен для шрифтів
+     і для дашборда Tableau.
+
+  2. ЧИМ ВІДКРИТИ ДЛЯ РЕДАГУВАННЯ
+     Права кнопка миші на файлі, далі "Відкрити за допомогою":
+     Блокнот (Notepad), Notepad++, VS Code, TextEdit.
+     У Word відкривати НЕ ТРЕБА, він зіпсує файл.
+
+  3. ЯК ЗНАЙТИ СВОЇ МІСЦЯ
+     Натисніть Ctrl+F (на Mac Cmd+F) і введіть відкриваючу дужку ⟦
+     (скопіюйте її з цього рядка). Перший збіг — це цей коментар,
+     пропустіть його. Далі редактор підсвітить кожне місце, яке
+     треба заповнити. Замініть УСЕ разом з дужками на свій текст:
+        було:  ⟦Vorname Nachname⟧
+        стало: Anna Muster
+     Дужок ⟦ ⟧ у готовій презентації залишитись не повинно.
+
+  4. ПОСИЛАННЯ (GitHub)
+     Адреса посилання стоїть в атрибуті href="...". Там дужок ⟦ ⟧
+     НЕМАЄ і бути не може. Замініть адресу між лапками на свою,
+     а видимий текст поруч (з дужками) замініть на текст на ваш розсуд.
+
+  5. МЕНЮ ЗЛІВА
+     Список слайдів будується сам з рядків class="menu-title"
+     на початку кожного слайда. Цей рядок не видно на самому слайді.
+
+  6. ЩО НЕ ЧІПАТИ
+     Рядки з позначкою "НЕ ЗМІНЮВАТИ", а також усе, що написано
+     латиницею всередині кутових дужок, напр. class="kpi-big"
+     або style="width:90%". Текст міняємо тільки МІЖ кутовими дужками.
+
+  7. БЛОКИ, ЯКІ МОЖНА КОПІЮВАТИ АБО ВИДАЛЯТИ
+     Позначені парою коментарів ПОЧАТОК БЛОКУ і КІНЕЦЬ БЛОКУ.
+     Копіюйте разом з обома коментарями. Меню і лічильник слайдів
+     перерахуються самі.
+
+  8. ЯК ЗБЕРЕГТИ І ПОДИВИТИСЬ РЕЗУЛЬТАТ
+     У редакторі Ctrl+S (зберегти), потім у браузері F5 (оновити).
+     Перед великими правками зробіть копію файлу. Ctrl+Z скасовує зміну.
+
+  9. SQL: ЗНАКИ МЕНШЕ І БІЛЬШЕ (важливо)
+     Якщо у запиті є знак менше або більше, пишіть їх так:
+         <   пишемо як   &lt;
+         >   пишемо як   &gt;
+         <=  пишемо як   &lt;=
+         <>  пишемо як   &lt;&gt;
+     Інакше браузер вирішить, що це HTML-тег, і частина запиту зникне.
+     Знаки = + * / ( ) % та інші переписувати не треба.
+
+ 10. КЕРУВАННЯ СЛАЙДАМИ
+     Клік по пункту меню, кнопки "Zurück" / "Weiter", стрілки на
+     клавіатурі, пробіл. Home — перший слайд, End — останній.
+     На вузькому екрані меню ховається за кнопкою "Folien" вгорі.
+
+ 11. ЯК ЗБЕРЕГТИ В PDF
+     Кнопка "Drucken / PDF" зліва внизу, або Ctrl+P. У вікні друку:
+     Орієнтація — альбомна, Поля — мінімальні, увімкніть "Фонова
+     графіка". Кожен слайд піде окремою сторінкою, меню не друкується.
+
+ 12. КАРТИНКИ (кладіть у ТУ САМУ ПАПКУ, де лежить цей html файл)
+     er-diagram.png      — ER-діаграма (слайд 3)
+     kf1-…png … kf8-…png — скріншоти графіків і таблиць (слайди 5–11 і 13);
+                           точні назви файлів і що саме знімати — у коментарях
+                           "ГРАФІК" на кожному слайді (Ctrl+F: ЩО ВСТАВИТИ)
+     qr-github.png       — QR-код на GitHub-репозиторій (слайд 16)
+     qr-dashboard.png    — QR-код на дашборд Tableau (слайд 16)
+     Файли мають називатися саме так (або змініть назву в src="...").
+     QR-коди робляться в будь-якому безкоштовному генераторі QR.
+
+ 13. ЯКЩО ФАЙЛ ЛЕЖИТЬ У РЕПОЗИТОРІЇ В ПАПЦІ presentation/
+     ER-діаграму можна не копіювати: у слайді 3 замініть
+     src="er-diagram.png" на src="../docs/er_diagram.png"
+     (працює при відкритті з клонованого репозиторію).
+
+ ТАЙМІНГ (12 хв): титул 0,5 · завдання 1 · дані 1 · підхід 0,5 ·
+ питання 1–7 разом ≈ 4 · дашборд 2 · Python 1 · рекомендації 1 ·
+ обмеження 0,5 · подяка 0,5. Слайди A1–A3 — резервні, у промову
+ не входять.
+=======================================================================
+-->
+<head>
+<!-- НЕ ЗМІНЮВАТИ: технічні налаштування сторінки та шрифти -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YizhaPoruch: Analyse eines Lieferdienstes 2024–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===================================================================
+   НЕ ЗМІНЮВАТИ: оформлення презентації.
+   Якщо дуже хочеться змінити колір, міняйте тільки значення
+   у блоці :root нижче (там, де написано #2e5a87 і подібне).
+   =================================================================== */
+
+:root{
+  --ink:        #1f2d3d;   /* основний текст */
+  --ink-soft:   #6b6b6b;   /* другорядний текст */
+  --blue:       #2e5a87;   /* акцент, графіки */
+  --blue-light: #a9cce3;   /* світло-блакитний для градієнта */
+  --grey:       #bab0ac;   /* нейтральний колір графіків */
+  --orange:     #f28e2b;   /* акцент уваги */
+  --bg:         #f4f6f8;   /* фон сторінки */
+  --card:       #ffffff;   /* фон слайда і меню */
+  --line:       #e3e7eb;   /* лінії та рамки */
+  --grad: linear-gradient(135deg, var(--blue-light) 0%, var(--blue) 100%);
+  --side: 282px;           /* ширина меню зліва */
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter','Segoe UI',Arial,sans-serif;
+  font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{ font-family:'Manrope','Inter',Arial,sans-serif; line-height:1.15; margin:0 0 .4em; }
+h1{ font-size:clamp(28px,3.6vw,46px); font-weight:800; letter-spacing:-.02em; }
+h2{ font-size:clamp(20px,2.3vw,30px); font-weight:800; letter-spacing:-.01em; }
+h3{ font-size:clamp(15px,1.4vw,18px); font-weight:700; }
+p{ margin:0 0 .8em; }
+
+/* =============== КАРКАС: МЕНЮ ЗЛІВА + СЛАЙДИ СПРАВА =============== */
+.app{ display:flex; align-items:flex-start; min-height:100vh; }
+
+.sidebar{
+  width:var(--side); flex:none;
+  position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column;
+  background:var(--card); border-right:1px solid var(--line);
+  z-index:70;
+}
+
+.brand{
+  display:flex; align-items:center; gap:12px;
+  padding:20px 18px 16px; border-bottom:1px solid var(--line);
+}
+.brand-icon{ width:40px; height:40px; flex:none; }
+.brand span{
+  font-family:'Manrope',sans-serif; font-weight:700; font-size:15px;
+  line-height:1.25; color:var(--ink);
+}
+
+.menu{ flex:1 1 auto; overflow-y:auto; padding:12px 10px; }
+.menu-item{
+  display:block; width:100%; text-align:left; cursor:pointer;
+  appearance:none; border:0; background:transparent;
+  font-family:'Inter',sans-serif; font-size:13.5px; line-height:1.4; font-weight:500;
+  color:var(--ink-soft);
+  padding:9px 12px; margin-bottom:2px; border-radius:8px;
+  border-left:3px solid transparent;
+}
+.menu-item:hover{ background:#f1f4f7; color:var(--ink); }
+.menu-item.is-active{
+  background:var(--grad); color:#fff; font-weight:600;
+  border-left-color:var(--orange);
+}
+.menu-item b{ font-weight:inherit; opacity:.75; margin-right:4px; }
+.menu-sep{
+  font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-soft); padding:14px 12px 6px;
+}
+
+.side-nav{
+  flex:none; padding:14px 14px 16px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+}
+.side-nav button{
+  appearance:none; cursor:pointer; font-family:'Inter',sans-serif;
+  font-size:13.5px; font-weight:600; padding:9px 14px;
+  border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink);
+  flex:1 1 auto;
+}
+.side-nav button:hover:not(:disabled){ border-color:var(--blue); color:var(--blue); }
+.side-nav button:disabled{ opacity:.4; cursor:default; }
+.side-nav .pdf{ flex:1 1 100%; background:var(--blue); color:#fff; border-color:var(--blue); }
+.side-nav .pdf:hover{ background:#24496e; color:#fff; }
+.side-nav .counter{
+  flex:1 1 100%; text-align:center; font-size:13px; color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+}
+
+.deck{ flex:1 1 auto; min-width:0; padding:28px clamp(16px,3vw,44px) 60px; }
+
+.slide{
+  display:none; max-width:1500px; margin:0 auto;
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:clamp(20px,2.2vw,36px);
+  min-height:min(78vh,760px);
+  box-shadow:0 1px 2px rgba(31,45,61,.05), 0 10px 30px rgba(31,45,61,.06);
+}
+.slide.is-active{ display:block; animation:fade .22s ease; }
+@keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+/* слайд з Tableau: поки не показаний, лишається "за екраном" з реальною
+   шириною, щоб дашборд міг порахувати свій розмір. НЕ ЗМІНЮВАТИ. */
+.slide--live:not(.is-active){
+  display:block; position:absolute; left:-12000px; top:0;
+  width:1100px; visibility:hidden; pointer-events:none;
+}
+
+/* назва слайда для меню, на самому слайді не видно */
+.menu-title{ display:none; }
+
+/* кнопка меню для вузького екрана */
+.menu-toggle{
+  display:none; position:fixed; top:12px; left:12px; z-index:90;
+  appearance:none; cursor:pointer; font-family:'Inter',sans-serif;
+  font-size:13.5px; font-weight:600; padding:9px 15px;
+  border-radius:9px; border:1px solid var(--line);
+  background:#fff; color:var(--ink); box-shadow:0 4px 14px rgba(31,45,61,.12);
+}
+.backdrop{
+  display:none; position:fixed; inset:0; z-index:65;
+  background:rgba(31,45,61,.35);
+}
+.backdrop.is-open{ display:block; }
+
+/* =============== ЕЛЕМЕНТИ СЛАЙДІВ =============== */
+.kicker{
+  font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--blue); margin:0 0 12px; display:flex; align-items:center; gap:9px;
+}
+/* мітка-геопозиція замість маркера (тема доставки) */
+.pin{
+  width:12px; height:12px; flex:none; background:var(--orange);
+  border-radius:50% 50% 50% 0; transform:rotate(-45deg); position:relative;
+}
+.pin::after{ content:''; position:absolute; inset:3.5px; background:#fff; border-radius:50%; }
+.rule{ height:4px; width:68px; border-radius:4px; background:var(--grad); margin:0 0 20px; }
+.lead{ color:var(--ink-soft); font-size:clamp(15px,1.3vw,17px); max-width:none; text-wrap:pretty; }
+.muted{ color:var(--ink-soft); }
+.small{ font-size:13.5px; }
+
+/* титульний і фінальний слайди */
+.title-slide{ display:none; }
+.title-slide.is-active{ display:flex; gap:36px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.title-left{ flex:1 1 380px; min-width:260px; }
+.title-meta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:10px 34px; color:var(--ink-soft); font-size:15px; }
+.title-meta b{ display:block; color:var(--ink); font-weight:600; }
+.title-art{ width:clamp(220px,32vw,400px); height:auto; flex:none; }
+
+/* сітка слайда з питанням: ліворуч цифри і висновок, праворуч графік/SQL */
+.q-grid{ display:grid; grid-template-columns:minmax(260px,5fr) 7fr; gap:28px; align-items:start; margin-top:4px; }
+
+/* цифри */
+.kpi-big{
+  font-family:'Manrope',sans-serif; font-weight:800; letter-spacing:-.03em;
+  font-size:clamp(36px,4.4vw,60px); line-height:1.05;
+  color:var(--blue);
+  background:var(--grad); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.kpi-label{ color:var(--ink-soft); font-size:14px; margin-top:6px; }
+.kpi-stack{ margin:18px 0 18px; display:grid; gap:12px; }
+.kpi-item{ border-left:3px solid var(--blue-light); padding:2px 0 2px 14px; }
+.kpi-mid{
+  font-family:'Manrope',sans-serif; font-weight:700; color:var(--ink);
+  font-size:clamp(17px,1.7vw,22px); line-height:1.2;
+}
+.kpi-item .kpi-label{ margin-top:2px; }
+
+/* висновок */
+.takeaway{
+  border-left:4px solid var(--orange); background:#fdf6ee;
+  border-radius:0 10px 10px 0; padding:14px 18px; margin:0;
+}
+.takeaway-label{
+  display:inline-block; font-size:11px; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--orange); margin-bottom:4px;
+}
+.takeaway p{ margin:0; font-size:15px; }
+
+/* вкладки */
+.tabs{ border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fbfcfd; }
+.tab-bar{ display:flex; border-bottom:1px solid var(--line); background:#f7f9fb; }
+.tab-btn{
+  appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:var(--ink-soft);
+  padding:11px 20px; border-bottom:3px solid transparent;
+}
+.tab-btn:hover{ color:var(--ink); }
+.tab-btn.is-active{ color:var(--blue); border-bottom-color:var(--blue); background:#fff; }
+.tab-panel{ display:none; padding:16px 18px; }
+.tab-panel.is-active{ display:block; }
+
+/* скріншоти графіків (Tableau / таблиці SQL / Python) */
+.shots{ display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
+.shot{
+  flex:1 1 300px; min-width:0; max-width:100%; width:auto; height:auto;
+  max-height:min(56vh,520px); object-fit:contain; margin:0;
+  border:1px solid var(--line); border-radius:10px; background:#fff;
+}
+
+/* код */
+pre.sql{
+  font-family:'JetBrains Mono','Consolas',monospace;
+  font-size:12.5px; line-height:1.6; margin:0; padding:16px 18px;
+  border-radius:10px; overflow:auto; white-space:pre; tab-size:4;
+  max-height:min(62vh,540px);
+  background:#1f2d3d; color:#e9eff6;
+}
+pre.sql code{ font:inherit; color:inherit; }
+.sql-note{ font-size:12.5px; color:var(--ink-soft); margin:10px 0 0; }
+
+/* графіки зі стовпчиків (чистий CSS, без бібліотек) */
+.chart-head{ font-family:'Manrope',sans-serif; font-weight:700; font-size:15px; margin:0 0 4px; }
+.chart-sub{ font-size:12.5px; color:var(--ink-soft); margin:0 0 10px; }
+.bar-group{
+  font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-soft); margin:12px 0 2px;
+}
+.bar-row{
+  display:grid; grid-template-columns:minmax(96px,170px) 1fr auto;
+  gap:10px; align-items:center; margin:6px 0; font-size:13.5px;
+}
+.bar-label{ color:var(--ink); line-height:1.25; }
+.bar-track{ height:13px; background:#eef1f4; border-radius:7px; overflow:hidden; }
+.bar-fill{ height:100%; border-radius:7px; background:var(--blue); }
+.bar-fill.hot{ background:var(--orange); }
+.bar-fill.grey{ background:var(--grey); }
+.bar-fill.light{ background:var(--blue-light); }
+.bar-fill.grad{ background:var(--grad); }
+.bar-val{ font-weight:600; font-variant-numeric:tabular-nums; min-width:76px; text-align:right; white-space:nowrap; }
+.legend{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; color:var(--ink-soft); margin:8px 0 2px; }
+.legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.chart-gap{ height:14px; }
+
+/* смуга сезонності */
+.season{ display:grid; grid-template-columns:repeat(12,1fr); gap:4px; margin:6px 0 4px; }
+.season span{
+  text-align:center; font-size:12px; font-weight:600; padding:9px 0; border-radius:6px;
+  background:var(--blue-light); color:var(--ink);
+}
+.season .peak{ background:var(--orange); color:#fff; }
+.season .low{ background:var(--grey); color:#fff; }
+
+/* складена смужка (кухні) */
+.stack-bar{ display:flex; height:30px; border-radius:8px; overflow:hidden; margin:6px 0 4px; font-size:12.5px; font-weight:600; color:#fff; }
+.stack-bar span{ display:flex; align-items:center; justify-content:center; white-space:nowrap; overflow:hidden; }
+
+/* маршрут (слайд "Підхід") */
+.route{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin:34px 0 18px; position:relative; }
+.route::before{
+  content:''; position:absolute; left:6%; right:6%; top:9px; height:0;
+  border-top:3px dashed var(--blue-light);
+}
+.step{ position:relative; padding-top:30px; }
+.step .pin{ position:absolute; top:2px; left:50%; margin-left:-6px; }
+.step-card{ border:1px solid var(--line); border-radius:12px; background:#fbfcfd; padding:14px 16px; height:100%; }
+.step-no{ font-family:'Manrope',sans-serif; font-weight:800; font-size:13px; color:var(--orange); letter-spacing:.1em; }
+.step-card h3{ margin:2px 0 6px; font-size:16px; }
+.step-card p{ font-size:13.5px; color:var(--ink-soft); margin:0; }
+
+/* списки і колонки */
+.cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-top:14px; }
+.card{ border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fbfcfd; }
+.card h3{ margin-bottom:8px; }
+.card .role{ font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--orange); display:block; margin-bottom:4px; }
+ul.clean{ margin:0; padding-left:0; list-style:none; }
+ul.clean li{ position:relative; padding-left:20px; margin-bottom:8px; font-size:14.5px; }
+ul.clean li::before{
+  content:''; position:absolute; left:0; top:.6em;
+  width:7px; height:7px; border-radius:2px; background:var(--blue-light);
+}
+ol.q-list{ margin:0; padding-left:20px; font-size:14.5px; }
+ol.q-list li{ margin-bottom:7px; padding-left:2px; }
+
+/* дані: картинка + таблиці */
+.data-grid{ display:grid; grid-template-columns:minmax(280px,7fr) 5fr; gap:22px; align-items:start; margin-top:8px; }
+.er-img{
+  display:block; max-width:100%; width:auto; height:auto; margin:0;
+  max-height:min(60vh,520px);
+  border:1px solid var(--line); border-radius:10px; background:#fff;
+}
+
+/* таблиці */
+table.tbl{ border-collapse:collapse; width:100%; margin:0; font-size:13px; background:#fff; }
+table.tbl th, table.tbl td{ border:1px solid var(--line); padding:7px 11px; text-align:left; vertical-align:top; }
+table.tbl th{ background:#f7f9fb; font-family:'Manrope',sans-serif; font-weight:700; }
+table.tbl td.num, table.tbl th.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+table.tbl tr.is-key td{ background:#fdf6ee; font-weight:600; }
+.table-wrap{ overflow-x:auto; }
+
+/* рекомендації */
+.rec-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:6px; }
+.rec-box{ border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:0 12px 12px 0; padding:16px 18px; background:#fbfcfd; }
+.rec-no{ font-family:'Manrope',sans-serif; font-weight:800; font-size:13px; color:var(--orange); letter-spacing:.1em; }
+.rec-box h3{ margin:2px 0 8px; }
+.rec-tag{ font-size:11px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft); display:block; margin:8px 0 2px; }
+.rec-box p{ font-size:14px; margin:0; }
+
+/* Tableau */
+#tableauWrap{
+  width:100%; max-width:none; margin:0;     /* на всю ширину слайда */
+  min-width:0;
+  border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden;
+}
+
+
+#tableauWrap1{ width:100%; border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden; }
+#tableauWrap1 .tableauPlaceholder, #tableauWrap1 object, #tableauWrap1 iframe{ width:100% !important; }
+
+/* посилання */
+a.link{ color:var(--blue); text-decoration:none; border-bottom:1px solid var(--blue-light); }
+a.link:hover{ border-bottom-color:var(--blue); }
+.btn-link{
+  display:inline-block; padding:9px 16px; border-radius:9px; background:var(--blue); color:#fff;
+  font-weight:600; font-size:14px; text-decoration:none;
+}
+.btn-link:hover{ background:#24496e; }
+
+/* QR-коди */
+.qr-row{ display:flex; flex-wrap:wrap; gap:24px; margin-top:22px; }
+.qr-item{ text-align:center; font-size:13px; color:var(--ink-soft); }
+.qr{
+  display:block; width:130px; height:130px; margin:0 auto 6px; object-fit:contain;
+  border:1px dashed var(--line); border-radius:8px; background:#fff; font-size:11px; color:var(--ink-soft);
+}
+.stamp{
+  display:inline-flex; align-items:center; gap:8px; margin-top:20px;
+  border:2px solid var(--orange); color:var(--orange); border-radius:999px;
+  padding:6px 16px; font-family:'Manrope',sans-serif; font-weight:800; font-size:13px;
+  letter-spacing:.12em; text-transform:uppercase; transform:rotate(-2deg);
+}
+
+/* смужка прогресу вгорі: кружечок-кур'єр їде вздовж лінії */
+.progress{ position:fixed; top:0; left:0; right:0; height:3px; z-index:95; }
+.progress i{ display:block; height:100%; width:0; background:var(--grad); transition:width .25s ease; position:relative; }
+.progress i::after{
+  content:''; position:absolute; right:-6px; top:-4px; width:11px; height:11px;
+  border-radius:50%; background:var(--orange); border:2px solid #fff;
+}
+
+/* =============== ВУЗЬКИЙ ЕКРАН =============== */
+@media (max-width:1100px){
+  .q-grid, .data-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:900px){
+  .app{ display:block; }
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; height:100%;
+    transform:translateX(-100%); transition:transform .22s ease;
+    box-shadow:0 0 30px rgba(31,45,61,.18);
+  }
+  .sidebar.is-open{ transform:none; }
+  .menu-toggle{ display:block; }
+  .deck{ padding:62px 14px 50px; }
+  .slide{ padding:20px 16px; border-radius:12px; min-height:0; }
+  .route{ grid-template-columns:1fr; margin-top:14px; }
+  .route::before{ display:none; }
+  .step{ padding-top:0; }
+  .step .pin{ display:none; }
+  .bar-row{ grid-template-columns:minmax(80px,120px) 1fr auto; }
+  .rec-grid{ grid-template-columns:1fr; }
+}
+
+/* =============== ДРУК У PDF =============== */
+@page{ size:A4 landscape; margin:10mm; }
+@media print{
+  body{ background:#fff; }
+  .sidebar, .menu-toggle, .backdrop, .progress{ display:none !important; }
+  .app{ display:block; }
+  .deck{ padding:0; }
+  .slide, .title-slide{
+    display:block !important;
+    break-after:page; page-break-after:always;
+    border:0; box-shadow:none; border-radius:0;
+    min-height:0; max-width:none; padding:0; margin:0;
+    zoom:.72;
+  }
+  .title-slide{ display:flex !important; }
+  .slide--tall{ zoom:.58; }
+  .slide--xtall{ zoom:.46; }
+  .slide--live{ position:static !important; visibility:visible !important; width:auto !important; left:auto !important; }
+  .slide:last-child{ break-after:auto; page-break-after:auto; }
+  .q-grid{ grid-template-columns:5fr 7fr; }
+  .data-grid{ grid-template-columns:7fr 5fr; }
+  .tab-btn{ display:none; }
+  .tab-panel{ display:block !important; padding:8px 0; }
+  .tab-panel::before{
+    content:attr(data-print-label);
+    display:block; font-size:11px; font-weight:600; letter-spacing:.12em;
+    text-transform:uppercase; color:#6b6b6b; margin-bottom:6px;
+  }
+  pre.sql{
+    max-height:none !important; overflow:visible !important;
+    background:#1f2d3d !important; color:#e9eff6 !important; white-space:pre-wrap;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .shot{ max-height:none; }
+  .takeaway, .card, .rec-box, .step-card, table.tbl, .bar-fill, .season span, .stack-bar span, .pin, .stamp{
+    break-inside:avoid; page-break-inside:avoid;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .kpi-big{ -webkit-text-fill-color:#2e5a87; color:#2e5a87; background:none; }
+  #tableauWrap{ max-width:none; }
+  #tableauWrap1{ max-width:none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- НЕ ЗМІНЮВАТИ: смужка прогресу та кнопка меню для телефона -->
+<div class="progress"><i id="progressBar"></i></div>
+<button class="menu-toggle" id="menuBtn" type="button">Folien</button>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="app">
+
+<!-- =================================================================== -->
+<!-- МЕНЮ ЗЛІВА                                                          -->
+<!-- Сам список слайдів будується автоматично з рядків class="menu-title" -->
+<!-- на кожному слайді. Тут міняти нічого не треба.                       -->
+<!-- =================================================================== -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <!-- НЕ ЗМІНЮВАТИ: значок (сумка кур'єра) -->
+    <svg class="brand-icon" viewBox="0 0 48 48" role="img" aria-label="Symbol Lieferdienst">
+      <circle cx="24" cy="24" r="22" fill="#f4f6f8" stroke="#e3e7eb" stroke-width="2"/>
+      <path d="M16 20 h16 l2 16 h-20 z" fill="#2e5a87"/>
+      <path d="M19 20 v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#a9cce3" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="24" cy="28" r="3.4" fill="#f28e2b"/>
+    </svg>
+    <span>YizhaPoruch<br>Analyse 2024–2025</span>
+  </div>
+
+  <nav class="menu" id="menu"><!-- НЕ ЗМІНЮВАТИ: список слайдів зʼявиться тут сам --></nav>
+
+  <div class="side-nav">
+    <button id="prevBtn" type="button">Zurück</button>
+    <button id="nextBtn" type="button">Weiter</button>
+    <button id="pdfBtn" class="pdf" type="button">Drucken / PDF</button>
+    <span class="counter" id="counter"></span>
+  </div>
+
+</aside>
+
+<main class="deck">
+
+<!-- =================================================================== -->
+<!-- 1 · ТИТУЛЬНИЙ СЛАЙД                                         ≈ 0,5 хв -->
+<!-- =================================================================== -->
+<section class="slide title-slide is-active">
+  <span class="menu-title">Titel</span>
+
+  <div class="title-left">
+    <p class="kicker"><span class="pin"></span> Abschlussprojekt Datenanalyse</p>
+    <h1>Analyse des Lieferdienstes YizhaPoruch 2024–2025</h1>
+    <div class="rule"></div>
+    <p class="lead">Wachstum, Lieferqualität, Marketing und neuer Checkout: acht Fragen der Geschäftsführung, beantwortet mit SQL, Tableau und Python.</p>
+
+    <div class="title-meta">
+      <div><b>Autorin</b>Hanna Skrypnyk</div>
+      <div><b>Datum</b>02.12.2026</div>
+      <div><b>DT Akademie</b>Data Analytics & Engineering</div>
+    </div>
+  </div>
+
+  <!-- НЕ ЗМІНЮВАТИ: декоративна картинка (маршрут від ресторану до клієнта) -->
+  <svg class="title-art" viewBox="0 0 360 270" role="img" aria-label="Lieferroute vom Restaurant zum Kunden">
+    <defs>
+      <linearGradient id="gBag" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a9cce3"/><stop offset="1" stop-color="#2e5a87"/>
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="352" height="262" rx="22" fill="#f4f6f8" stroke="#e3e7eb" stroke-width="2"/>
+    <g stroke="#e3e7eb" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M20 70 H340"/><path d="M20 150 H340"/><path d="M20 225 H340"/>
+      <path d="M95 20 V250"/><path d="M200 20 V250"/><path d="M290 20 V250"/>
+    </g>
+    <path d="M62 206 C130 206 120 128 190 128 S270 84 304 66" fill="none" stroke="#2e5a87" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+    <g>
+      <rect x="32" y="196" width="48" height="36" rx="4" fill="#2e5a87"/>
+      <path d="M28 196 h56 l-6 -16 h-44 z" fill="#f28e2b"/>
+      <rect x="50" y="210" width="12" height="22" fill="#a9cce3"/>
+    </g>
+    <g transform="translate(190 128)">
+      <circle r="26" fill="#ffffff" stroke="#e3e7eb" stroke-width="2"/>
+      <path d="M-12 -4 h24 l3 20 h-30 z" fill="url(#gBag)"/>
+      <path d="M-7 -4 v-4 a7 7 0 0 1 14 0 v4" fill="none" stroke="#2e5a87" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(304 66)">
+      <path d="M0 22 C-18 2 -18 -20 0 -20 C18 -20 18 2 0 22 Z" fill="#f28e2b"/>
+      <circle cx="0" cy="-8" r="6" fill="#fff"/>
+    </g>
+  </svg>
+</section>
+
+<!-- =================================================================== -->
+<!-- 2 · ЗАВДАННЯ: ДАТАСЕТ І КЛЮЧОВІ ПИТАННЯ                       ≈ 1 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Aufgabe und Fragen</span>
+
+  <p class="kicker"><span class="pin"></span> Aufgabe</p>
+  <h2>Acht Fragen der Geschäftsführung an zwei Jahre Daten</h2>
+  <div class="rule"></div>
+
+  <div class="cols">
+    <div class="card">
+      <span class="role">CEO · Wachstum und Geld</span>
+      <ol class="q-list">
+        <li value="1">Wie entwickelten sich Bestellungen, Umsatz und Durchschnittsbon? Gibt es Saisonalität?</li>
+        <li value="2">Welche Städte, Küchen und Restaurants bringen das meiste Geld?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="role">Betrieb · Lieferung und Kurier:innen</span>
+      <ol class="q-list">
+        <li value="3">Was beeinflusst Lieferzeit und Verspätungen?</li>
+        <li value="4">Wie hängen Verspätung und Wetter mit Bewertungen und Stornierungen zusammen?</li>
+        <li value="8">Lässt sich die Lieferzeit vorab genauer vorhersagen?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="role">Marketing · Kanäle und Codes</span>
+      <ol class="q-list">
+        <li value="5">Welche Kanäle bringen die wertvollsten Kunden, und was kostet ein Kunde?</li>
+        <li value="6">Wirken Promo-Codes: erhöhen sie den Bon und die Wiederholungskäufe?</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="role">Produktteam · neuer Checkout</span>
+      <ol class="q-list">
+        <li value="7">Soll der neue Checkout für alle Nutzer:innen starten (A/B-Test)?</li>
+      </ol>
+    </div>
+  </div>
+
+</section>
+
+<!-- =================================================================== -->
+<!-- 3 · ДАНІ: ТАБЛИЦІ, ЗВ'ЯЗКИ, ПРОБЛЕМИ ЯКОСТІ                  ≈ 1 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Daten</span>
+
+  <p class="kicker"><span class="pin"></span> Daten</p>
+  <h2>Neun Tabellen, fehlerhafte Rohdaten: 54.899 saubere Bestellungen</h2>
+  <div class="rule"></div>
+
+  <div class="data-grid">
+    <div>
+      <!-- ПОЧАТОК БЛОКУ: ER-ДІАГРАМА                                       -->
+      <!-- Покладіть файл у ТУ САМУ ПАПКУ, де лежить цей html файл,         -->
+      <!-- і назвіть його er-diagram.png. Якщо назва інша — замініть її      -->
+      <!-- між лапками після src=. Дужок ⟦ ⟧ у лапки ставити НЕ МОЖНА.      -->
+      <img class="er-img" src="er-diagram.png" alt="ER-Diagramm der neun Tabellen">
+      <!-- КІНЕЦЬ БЛОКУ -->
+    </div>
+
+    <div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Tabelle</th><th class="num">Zeilen</th><th>Inhalt</th></tr></thead>
+          <tbody>
+            <tr><td>orders</td><td class="num">55.078</td><td>Bestellungen</td></tr>
+            <tr><td>customers</td><td class="num">7.025</td><td>Kund:innen</td></tr>
+            <tr><td>restaurants</td><td class="num">186</td><td>Partner-Restaurants</td></tr>
+            <tr><td>couriers</td><td class="num">375</td><td>Kurier:innen</td></tr>
+            <tr><td>cities</td><td class="num">5</td><td>Städte mit Koordinaten</td></tr>
+            <tr><td>weather_daily</td><td class="num">3.798</td><td>Wetter je Tag und Stadt</td></tr>
+            <tr><td>marketing_spend</td><td class="num">480</td><td>Ausgaben: Monat × Stadt × Kanal</td></tr>
+            <tr><td>ab_test_sessions</td><td class="num">32.000</td><td>Sitzungen des Checkout-Tests</td></tr>
+            <tr><td>new_orders</td><td class="num">300</td><td>Bestellungen Januar 2026 (Prognose)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px">Qualitätsprobleme und Lösung</h3>
+      <ul class="clean">
+        <li>Duplikate: 140 Bestellungen und 25 Kunden, entfernt</li>
+        <li>Schreibweisen: 16 → 4 Zahlungsarten, 18 → 5 Städte, vereinheitlicht</li>
+        <li>39 Bestellungen mit unmöglicher Distanz oder Lieferzeit, entfernt</li>
+        <li>Wetter fehlt bei 163 Bestellungen: behalten (LEFT JOIN)</li>
+        <li>Join-Falle: roher Kunden-Join ergibt 55.094 statt 54.899 Zeilen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- 4 · ПІДХІД: ІНСТРУМЕНТИ І ДЛЯ ЧОГО                          ≈ 0,5 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Ansatz und Werkzeuge</span>
+
+  <p class="kicker"><span class="pin"></span> Ansatz</p>
+  <h2>Von den Rohdaten zur Empfehlung in fünf Schritten</h2>
+  <div class="rule"></div>
+
+  <!-- ПОЧАТОК БЛОКУ: МАРШРУТ З П'ЯТИ КРОКІВ (НЕ ЗМІНЮВАТИ структуру) -->
+  <div class="route">
+    <div class="step"><span class="pin"></span><div class="step-card">
+      <span class="step-no">1</span><h3>Google Sheets</h3>
+      <p>Bereinigung, Änderungsprotokoll (changes_db), Pivot-Tabellen, erste Hypothesen.</p>
+    </div></div>
+    <div class="step"><span class="pin"></span><div class="step-card">
+      <span class="step-no">2</span><h3>SQL (BigQuery)</h3>
+      <p>Qualitätsprüfung, Kennzahlen, Antworten auf die Fragen 1–7 mit CTE, JOIN und Fensterfunktionen.</p>
+    </div></div>
+    <div class="step"><span class="pin"></span><div class="step-card">
+      <span class="step-no">3</span><h3>Tableau Public</h3>
+      <p>Vier Dashboards und eine Story: Antworten, die die Geschäftsführung in 30 Sekunden versteht.</p>
+    </div></div>
+    <div class="step"><span class="pin"></span><div class="step-card">
+      <span class="step-no">4</span><h3>Python: Tests</h3>
+      <p>pandas und scipy: Sind die Unterschiede signifikant oder Zufall? Auswertung des A/B-Tests.</p>
+    </div></div>
+    <div class="step"><span class="pin"></span><div class="step-card">
+      <span class="step-no">5</span><h3>Python: Prognose</h3>
+      <p>scikit-learn und XGBoost: Vorhersage der Lieferzeit, geprüft auf Bestellungen von Oktober bis Dezember 2025.</p>
+    </div></div>
+  </div>
+  <!-- КІНЕЦЬ БЛОКУ -->
+</section>
+
+<!-- =================================================================== -->
+<!-- 5–11 · ВІДПОВІДІ НА КЛЮЧОВІ ПИТАННЯ 1–7                  ≈ 4 хв разом -->
+<!--                                                                     -->
+<!-- Нагадування про SQL: знак менше пишемо як &lt; , знак більше &gt;    -->
+<!-- Приклад: WHERE x &lt;= 10   замість   WHERE x <= 10                  -->
+<!-- Кожен слайд має дві вкладки: Grafik і SQL. Обидві вкладки заповнюєте -->
+<!-- ви самі: скріншот у вкладці Grafik, код у вкладці SQL. Місця        -->
+<!-- позначені коментарями; шукайте через Ctrl+F: ЩО ВСТАВИТИ           -->
+<!-- Питання 8 (прогноз) — на слайді Python (13).                        -->
+<!-- =================================================================== -->
+
+<!-- ------------------------- СЛАЙД 5 · ПИТАННЯ 1 --------------------- -->
+<!-- ПОЧАТОК БЛОКУ: СЛАЙД З ПИТАННЯМ (копіюйте від цього рядка до КІНЕЦЬ БЛОКУ) -->
+<section class="slide">
+  <span class="menu-title">Frage 1: Wachstum</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 1 / 8 · Wachstum und Saisonalität</p>
+  <h2>Der GMV wuchs 2025 um 60,8 %, der Durchschnittsbon blieb bei rund 600 UAH</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">+60,8 %</div>
+      <div class="kpi-label">GMV 2025 gegenüber 2024: 12,11 → 19,48 Mio. UAH</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">33.803 Bestellungen</div><div class="kpi-label">+60,2 % (2024: 21.096)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">599,71 UAH Durchschnittsbon</div><div class="kpi-label">−0,1 %: praktisch unverändert</div></div>
+        <div class="kpi-item"><div class="kpi-mid">4.538 aktive Kunden</div><div class="kpi-label">+40,6 %; Stornoquote 3,90 % (2024: 4,38 %)</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Fazit</span>
+        <p>Das Wachstum kommt über mehr Bestellungen und Kunden, nicht über größere Bons. Das vierte Quartal liefert 32–36 % des Jahres-GMV.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (скріншот листа «GMV je Monat» з Tableau)         -->
+        <!-- Файл kf1-gmv-monat.png має лежати в ТІЙ САМІЙ папці, що й цей html.      -->
+        <!-- KPI-плитки не вставляємо: ці цифри вже є текстом ліворуч.                -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf1-gmv-monat.png" alt="Tableau: GMV je Monat, 2024 und 2025">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+      <div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+monthly AS (
+  SELECT
+    DATE_TRUNC(order_date, MONTH)                 AS order_month,
+    COUNT(*)                                      AS orders_total,
+    COUNTIF(status = 'delivered')                 AS orders_delivered,
+    SUM(IF(status = 'delivered', total_uah, 0))   AS gmv_uah
+  FROM orders_clean
+  GROUP BY order_month
+)
+SELECT
+  order_month,
+  orders_total,
+  orders_delivered,
+  ROUND(gmv_uah, 0)                                              AS gmv_uah,
+  ROUND(SAFE_DIVIDE(gmv_uah, orders_delivered), 2)               AS aov_uah,
+  ROUND(SAFE_DIVIDE(gmv_uah - LAG(gmv_uah, 1)  OVER (ORDER BY order_month),
+                    LAG(gmv_uah, 1)  OVER (ORDER BY order_month)) * 100, 1) AS gmv_mom_pct,
+  ROUND(SAFE_DIVIDE(gmv_uah - LAG(gmv_uah, 12) OVER (ORDER BY order_month),
+                    LAG(gmv_uah, 12) OVER (ORDER BY order_month)) * 100, 1) AS gmv_yoy_pct
+FROM monthly
+ORDER BY order_month;
+</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 24–44 (CTE monthly і фінальний SELECT)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- КІНЕЦЬ БЛОКУ -->
+
+<!-- ------------------------- СЛАЙД 6 · ПИТАННЯ 2 --------------------- -->
+<section class="slide slide--tall slide--xtall">
+  <span class="menu-title">Frage 2: Städte und Küchen</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 2 / 8 · Städte, Küchen, Restaurants</p>
+  <h2>Kyiv liefert 40,9 % der Plattform-Einnahmen, Pizza und Sushi je 22,5 %</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">40,9 %</div>
+      <div class="kpi-label">der Plattform-Einnahmen kommen aus Kyiv, bei nur 37,6 % der Restaurants</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">103 von 186 Restaurants</div><div class="kpi-label">(55,4 %) erzeugen 80 % des GMV</div></div>
+        <div class="kpi-item"><div class="kpi-mid">13,5 vs. 5,1</div><div class="kpi-label">Bestellungen pro 1.000 Einwohner: Lviv am höchsten, Kharkiv am niedrigsten</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Fazit</span>
+        <p>Das Geschäft hängt stark an Kyiv, ist über die Restaurants hinweg aber breit gestreut.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: Tableau, Dashboard 1 «Geschäftsübersicht»: (1) «Städtekarte» (розмір = GMV, колір = частка запізнень) → kf2-staedtekarte.png; (2) стовпчики «Einnahmen nach Küche» → kf2-kuechen.png (рейтинг ресторанів Top N — за бажанням третьою картинкою)  -->
+        <!-- ЯК: збережіть скріншот(и) у PNG у ТУ САМУ ПАПКУ, де лежить цей html,    -->
+        <!--     і назвіть файл(и) точно так, як у src="..." нижче                   -->
+        <!--     (або змініть назву між лапками src). Дужок ⟦ ⟧ у src НЕ ставити.      -->
+        <!-- АБО замість Tableau: скріншот таблиці результату SQL KF2 (dimension, name, platform_revenue_share_pct)  -->
+        <!-- Зайву картинку видаліть цілим рядком <img ...>.                          -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf2-staedtekarte.png" alt="ВСТАВТЕ: Tableau, Dashboard 1, Städtekarte">
+          <img class="shot" src="kf2-kuechen.png" alt="ВСТАВТЕ: Tableau, Dashboard 1, Einnahmen nach Küche">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+      <div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+base AS (
+  SELECT
+    o.city,
+    r.cuisine,
+    r.restaurant_id,
+    r.restaurant_name,
+    o.total_uah,
+    o.platform_revenue
+  FROM orders_clean o
+  JOIN `dta_yizha_poruch.restaurants` r ON r.restaurant_id = o.restaurant_id
+  WHERE o.status = 'delivered'
+),
+by_city AS (
+  SELECT 'city' AS dimension, city AS name,
+         COUNT(DISTINCT restaurant_id) AS restaurants_cnt,
+         SUM(total_uah) AS gmv_uah, SUM(platform_revenue) AS platform_revenue_uah
+  FROM base
+  GROUP BY city
+),
+by_cuisine AS (
+  SELECT 'cuisine' AS dimension, cuisine AS name,
+         COUNT(DISTINCT restaurant_id) AS restaurants_cnt,
+         SUM(total_uah) AS gmv_uah, SUM(platform_revenue) AS platform_revenue_uah
+  FROM base
+  GROUP BY cuisine
+),
+rest_agg AS (
+  SELECT restaurant_id,
+         CONCAT(restaurant_name, ' (', city, ')') AS name,
+         SUM(total_uah) AS gmv_uah, SUM(platform_revenue) AS platform_revenue_uah
+  FROM base
+  GROUP BY restaurant_id, restaurant_name, city
+),
+by_restaurant AS (
+  SELECT 'restaurant' AS dimension, name, 1 AS restaurants_cnt, gmv_uah, platform_revenue_uah
+  FROM (
+    SELECT *, ROW_NUMBER() OVER (ORDER BY platform_revenue_uah DESC) AS rnk
+    FROM rest_agg
+  )
+  WHERE rnk &lt;= 10
+),
+combined AS (
+  SELECT * FROM by_city
+  UNION ALL SELECT * FROM by_cuisine
+  UNION ALL SELECT * FROM by_restaurant
+)
+SELECT
+  dimension,
+  name,
+  restaurants_cnt,
+  ROUND(gmv_uah, 0)                                                              AS gmv_uah,
+  ROUND(platform_revenue_uah, 0)                                                 AS platform_revenue_uah,
+  ROUND(100 * platform_revenue_uah / (SELECT SUM(platform_revenue) FROM base), 1) AS platform_revenue_share_pct,
+  ROUND(100 * restaurants_cnt / (SELECT COUNT(DISTINCT restaurant_id) FROM base), 1) AS restaurants_share_pct
+FROM combined
+ORDER BY dimension, platform_revenue_uah DESC;</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 71–126 (base, by_city, by_cuisine, rest_agg, by_restaurant, combined, SELECT)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------- СЛАЙД 7 · ПИТАННЯ 3 --------------------- -->
+<section class="slide slide--tall">
+  <span class="menu-title">Frage 3: Lieferzeit</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 3 / 8 · Lieferzeit und Verspätungen</p>
+  <h2>Die Distanz bestimmt die Lieferzeit; Schnee, Fahrrad und Stoßzeiten treiben die Verspätungen</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">28,9 %</div>
+      <div class="kpi-label">der gelieferten Bestellungen kommen später als zugesagt</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">31,0 → 53,8 Min.</div><div class="kpi-label">Lieferzeit bei 0–2 km bzw. 6+ km; ca. +3,8 Min. je km (r = 0,58)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">48,7 Min. und 71,8 %</div><div class="kpi-label">Fahrrad bei Schnee: Lieferzeit und Anteil verspätet</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Fazit</span>
+        <p>Die Distanz bestimmt, wie lange eine Lieferung dauert. Ob sie zu spät kommt, hängt zusätzlich von Wetter, Fahrzeug, Tageszeit und Erfahrung ab; am stärksten ist die Kombination Fahrrad und Schnee.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: Tableau, Dashboard 2 «Lieferung»: (1) теплова карта запізнень «година × день тижня» → kf3-heatmap.png; (2) «Lieferzeit Wetter × Fahrzeug» (Fahrrad × snow = 48,7 Min.) → kf3-wetter-fahrzeug.png; boxplot за групами відстані — за бажанням  -->
+        <!-- ЯК: збережіть скріншот(и) у PNG у ТУ САМУ ПАПКУ, де лежить цей html,    -->
+        <!--     і назвіть файл(и) точно так, як у src="..." нижче                   -->
+        <!--     (або змініть назву між лапками src). Дужок ⟦ ⟧ у src НЕ ставити.      -->
+        <!-- АБО замість Tableau: скріншот таблиці результату SQL KF3 (factor, grp, orders_delivered, avg_delivery_min, late_share)  -->
+        <!-- Зайву картинку видаліть цілим рядком <img ...>.                          -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf3-heatmap.png" alt="ВСТАВТЕ: Tableau, Dashboard 2, теплова карта Verspätung (година × день тижня)">
+          <img class="shot" src="kf3-wetter-fahrzeug.png" alt="ВСТАВТЕ: Tableau, Dashboard 2, Lieferzeit Wetter × Fahrzeug">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+      <div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+base AS (
+  SELECT
+    o.delivery_time_min,
+    o.is_late,
+    COALESCE(w.condition, 'no data')               AS weather,
+    COALESCE(c.vehicle_type, 'unknown')            AS vehicle_type,
+    EXTRACT(HOUR FROM o.order_datetime)            AS order_hour,
+    o.distance_km,
+    DATE_DIFF(o.order_date, c.hire_date, DAY)      AS courier_days
+  FROM orders_clean o
+  LEFT JOIN `dta_yizha_poruch.weather_daily` w ON w.city = o.city AND w.date = o.order_date
+  LEFT JOIN `dta_yizha_poruch.couriers` c      ON c.courier_id = o.courier_id
+  WHERE o.status = 'delivered'
+),
+factors AS (
+  SELECT 'weather' AS factor, weather AS grp, delivery_time_min, is_late FROM base
+  UNION ALL
+  SELECT 'vehicle_type', vehicle_type, delivery_time_min, is_late FROM base
+  UNION ALL
+  SELECT 'order_hour',
+         IF(order_hour IN (12, 13, 18, 19, 20), '2) peak (12-13, 18-20)', '1) off-peak'),
+         delivery_time_min, is_late FROM base
+  UNION ALL
+  SELECT 'distance',
+         CASE WHEN distance_km &lt; 2 THEN '1) 0-2 km'
+              WHEN distance_km &lt; 4 THEN '2) 2-4 km'
+              WHEN distance_km &lt; 6 THEN '3) 4-6 km'
+              ELSE '4) 6+ km' END,
+         delivery_time_min, is_late FROM base
+  UNION ALL
+  SELECT 'courier_experience',
+         CASE WHEN courier_days &lt; 60   THEN '1) under 60 days'
+              WHEN courier_days &lt;= 180 THEN '2) 60-180 days'
+              ELSE '3) over 180 days' END,
+         delivery_time_min, is_late FROM base
+)
+SELECT
+  factor,
+  grp,
+  COUNT(*)                          AS orders_delivered,
+  ROUND(AVG(delivery_time_min), 1)  AS avg_delivery_min,
+  ROUND(AVG(is_late), 3)            AS late_share
+FROM factors
+GROUP BY factor, grp
+ORDER BY factor, grp;</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 154–198 (base, factors і фінальний SELECT)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------- СЛАЙД 8 · ПИТАННЯ 4 --------------------- -->
+<section class="slide slide--tall">
+  <span class="menu-title">Frage 4: Bewertung und Storno</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 4 / 8 · Bewertungen und Stornierungen</p>
+  <h2>Je später die Lieferung, desto schlechter die Bewertung</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">4,51 → 3,35</div>
+      <div class="kpi-label">Ø Bewertung pünktlicher vs. verspäteter Lieferungen (p &lt; 0,001)</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">6,5 % vs. 3,96 %</div><div class="kpi-label">Stornoquote bei Schnee vs. klarem Wetter (p &lt; 0,001, aber schwacher Zusammenhang)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">44,4 %</div><div class="kpi-label">der Stornierungen sind servicebedingt (long_wait, courier_not_found)</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Fazit</span>
+        <p>Schon kleine Verspätungen kosten Bewertung. Fast die Hälfte der Stornierungen geht auf den Service selbst zurück und lässt sich beeinflussen.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">Tabelle</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: Tableau, Dashboard 2 «Lieferung»: «Bewertung nach Verspätung» (4,51 / 3,45 / 3,07 / 2,56) → kf4-bewertung.png (таблиця Storno — у вкладці «Tabelle»)  -->
+        <!-- ЯК: збережіть скріншот(и) у PNG у ТУ САМУ ПАПКУ, де лежить цей html,    -->
+        <!--     і назвіть файл(и) точно так, як у src="..." нижче                   -->
+        <!--     (або змініть назву між лапками src). Дужок ⟦ ⟧ у src НЕ ставити.      -->
+        <!-- Зайву картинку видаліть цілим рядком <img ...>.                          -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf4-bewertung.png" alt="ВСТАВТЕ: Tableau, Dashboard 2, Bewertung nach Verspätung">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+            <div class="tab-panel" data-print-label="Tabelle">
+        <!-- ПОЧАТОК БЛОКУ: ТАБЛИЦЯ (скріншот результату SQL KF4 з BigQuery)         -->
+        <!-- Рядки cancel_rate_pct_by_weather і cancel_reason_share_pct → kf4-storno-tabelle.png -->
+        <div class="shots">
+          <img class="shot" src="kf4-storno-tabelle.png" alt="ВСТАВТЕ: скріншот таблиці результату SQL KF4 (cancel_rate_pct_by_weather і cancel_reason_share_pct)">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+<div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+rating_by_delay AS (
+  SELECT
+    'avg_rating_by_delay' AS topic,
+    CASE
+      WHEN delivery_time_min - promised_time_min &lt;= 0  THEN '1) on time'
+      WHEN delivery_time_min - promised_time_min &lt;= 10 THEN '2) up to 10 min late'
+      WHEN delivery_time_min - promised_time_min &lt;= 20 THEN '3) 10-20 min late'
+      ELSE                                                  '4) over 20 min late'
+    END                                AS grp,
+    COUNT(customer_rating)             AS n_orders,
+    ROUND(AVG(customer_rating), 2)     AS value
+  FROM orders_clean
+  WHERE status = 'delivered'
+  GROUP BY grp
+),
+cancel_by_weather AS (
+  SELECT
+    'cancel_rate_pct_by_weather'       AS topic,
+    w.condition                        AS grp,
+    COUNT(*)                           AS n_orders,
+    ROUND(100 * COUNTIF(o.status = 'cancelled') / COUNT(*), 2) AS value
+  FROM orders_clean o
+  JOIN `dta_yizha_poruch.weather_daily` w ON w.city = o.city AND w.date = o.order_date
+  GROUP BY w.condition
+),
+cancel_reasons AS (
+  SELECT
+    'cancel_reason_share_pct'          AS topic,
+    cancel_reason                      AS grp,
+    COUNT(*)                           AS n_orders,
+    ROUND(100 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS value
+  FROM orders_clean
+  WHERE status = 'cancelled'
+  GROUP BY cancel_reason
+)
+SELECT * FROM rating_by_delay
+UNION ALL SELECT * FROM cancel_by_weather
+UNION ALL SELECT * FROM cancel_reasons
+ORDER BY topic, grp;
+</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 228–266 (rating_by_delay, cancel_by_weather, cancel_reasons, SELECT)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------- СЛАЙД 9 · ПИТАННЯ 5 --------------------- -->
+<section class="slide slide--tall slide--xtall">
+  <span class="menu-title">Frage 5: Kanäle und CAC</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 5 / 8 · Akquisitionskanäle</p>
+  <h2>Referral ist der wertvollste Kanal, TikTok der einzige unter Break-even</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">15,9×</div>
+      <div class="kpi-label">Referral: Einnahmen pro Kunde im Verhältnis zum CAC (Kosten pro Neukunde), 1.590 vs. 100 UAH</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">−66 UAH pro Kunde</div><div class="kpi-label">TikTok: 348 UAH Einnahmen bei 414 UAH CAC</div></div>
+        <div class="kpi-item"><div class="kpi-mid">1.178 UAH</div><div class="kpi-label">Organic: hoher Kundenwert ganz ohne Marketingausgaben</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Einschränkung</span>
+        <p>Der Vergleich ist näherungsweise: Kundenwert aller 7.000 Kunden, CAC nur für Neukunden 2024–2025; ohne Signifikanztest.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: Tableau, Dashboard 3 «Kunden und Marketing»: «Einnahmen pro Kunde neben CAC» → kf5-kanaele-cac.png  -->
+        <!-- ЯК: збережіть скріншот(и) у PNG у ТУ САМУ ПАПКУ, де лежить цей html,    -->
+        <!--     і назвіть файл(и) точно так, як у src="..." нижче                   -->
+        <!--     (або змініть назву між лапками src). Дужок ⟦ ⟧ у src НЕ ставити.      -->
+        <!-- АБО замість Tableau: скріншот таблиці результату SQL KF5 (channel, revenue_per_customer_uah, cac_uah, revenue_to_cac_ratio)  -->
+        <!-- Зайву картинку видаліть цілим рядком <img ...>.                          -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf5-kanaele-cac.png" alt="ВСТАВТЕ: Tableau, Dashboard 3, Einnahmen pro Kunde neben CAC">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+      <div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+customer_orders AS (
+  SELECT
+    customer_id,
+    COUNT(*)                                    AS orders_cnt,
+    SUM(IF(status = 'delivered', total_uah, 0)) AS gmv_uah,
+    SUM(platform_revenue)                       AS revenue_uah
+  FROM orders_clean
+  GROUP BY customer_id
+),
+channel_value AS (
+  SELECT
+    c.acquisition_channel                                       AS channel,
+    COUNT(*)                                                    AS customers,
+    ROUND(SUM(IFNULL(co.orders_cnt, 0)) / COUNT(*), 2)          AS orders_per_customer,
+    ROUND(SUM(IFNULL(co.revenue_uah, 0)) / COUNT(*), 0)         AS revenue_per_customer_uah
+  FROM customers_clean c
+  LEFT JOIN customer_orders co ON co.customer_id = c.customer_id
+  GROUP BY c.acquisition_channel
+),
+spend AS (
+  SELECT channel, SUM(spend_uah) AS spend_uah
+  FROM `dta_yizha_poruch.marketing_spend`
+  WHERE month BETWEEN DATE '2024-01-01' AND DATE '2025-12-01'
+  GROUP BY channel
+),
+new_customers AS (
+  SELECT acquisition_channel AS channel, COUNT(*) AS new_customers
+  FROM customers_clean
+  WHERE signup_date BETWEEN DATE '2024-01-01' AND DATE '2025-12-31'
+  GROUP BY acquisition_channel
+),
+cac AS (
+  SELECT n.channel,
+         ROUND(SAFE_DIVIDE(s.spend_uah, n.new_customers), 0) AS cac_uah
+  FROM new_customers n
+  LEFT JOIN spend s ON s.channel = n.channel
+)
+SELECT
+  v.channel,
+  v.customers,
+  v.orders_per_customer,
+  v.revenue_per_customer_uah,
+  IFNULL(c.cac_uah, 0)                                              AS cac_uah,
+  ROUND(SAFE_DIVIDE(v.revenue_per_customer_uah, c.cac_uah), 2)      AS revenue_to_cac_ratio,
+  ROUND(v.revenue_per_customer_uah - IFNULL(c.cac_uah, 0), 0)       AS net_per_customer_uah
+FROM channel_value v
+LEFT JOIN cac c ON c.channel = v.channel
+ORDER BY net_per_customer_uah DESC;
+</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 314–361 (customer_orders ... фінальний SELECT; CTE customers_clean — у слайді A1)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------ СЛАЙД 10 · ПИТАННЯ 6 --------------------- -->
+<section class="slide slide--tall">
+  <span class="menu-title">Frage 6: Promo-Codes</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 6 / 8 · Promo-Codes</p>
+  <h2>Promo-Codes: Der Warenkorb steigt kaum, die Einnahmen je Bestellung sinken deutlich</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">20 %</div>
+      <div class="kpi-label">der gelieferten Bestellungen nutzen einen Promo-Code; die Rabatte kosten 659.397 UAH</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">+1,2 % bis +6,4 %</div><div class="kpi-label">höherer Warenkorb mit Code (FREEDEL bis FRIDAY15)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">140 vs. 41 UAH</div><div class="kpi-label">Plattform-Einnahmen je Bestellung: ohne Code vs. WELCOME20</div></div>
+        <div class="kpi-item"><div class="kpi-mid">9,3 vs. 7,0</div><div class="kpi-label">Bestellungen je Kunde: Loyalty-Mitglieder vs. übrige (p &lt; 0,001)</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Fazit</span>
+        <p>Das sind Zusammenhänge, keine Ursachen: Die Kund:innen entscheiden selbst, einen Code zu nutzen oder Mitglied zu werden. Auch 71,3 % Wiederkehrer bei WELCOME20 belegen ohne Vergleichsgruppe keinen Effekt.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: Tableau, Dashboard 3 «Kunden und Marketing»: блок «Promo-Codes» (кількість замовлень, Ø Bon: 586,27 / 593,22 / 623,74 / 614,93 / 597,36) → kf6-promo.png  -->
+        <!-- ЯК: збережіть скріншот(и) у PNG у ТУ САМУ ПАПКУ, де лежить цей html,    -->
+        <!--     і назвіть файл(и) точно так, як у src="..." нижче                   -->
+        <!--     (або змініть назву між лапками src). Дужок ⟦ ⟧ у src НЕ ставити.      -->
+        <!-- АБО замість Tableau: скріншот таблиці результату SQL KF6 (promo, avg_subtotal_uah, subtotal_vs_no_promo_pct, platform_revenue_per_order_uah, repeat_share_pct)  -->
+        <!-- Зайву картинку видаліть цілим рядком <img ...>.                          -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf6-promo.png" alt="ВСТАВТЕ: Tableau, Dashboard 3, Promo-Codes (Bestellungen und Ø Bon)">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+      <div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>-- Basis: CTE orders_clean (Folie A1)
+customer_orders AS (
+  SELECT customer_id, COUNT(*) AS orders_cnt
+  FROM orders_clean
+  WHERE status = 'delivered'
+  GROUP BY customer_id
+),
+promo_stats AS (
+  SELECT
+    COALESCE(promo_code, 'no_promo')  AS promo,
+    COUNT(*)                          AS orders_delivered,
+    AVG(subtotal_uah)                 AS avg_subtotal,
+    SUM(discount_clean)               AS total_discount,
+    AVG(platform_revenue)             AS rev_per_order
+  FROM orders_clean
+  WHERE status = 'delivered'
+  GROUP BY promo
+),
+welcome_repeat AS (
+  SELECT
+    'WELCOME20' AS promo,
+    ROUND(100 * COUNTIF(co.orders_cnt >= 2) / COUNT(*), 1) AS repeat_share_pct
+  FROM (
+    SELECT DISTINCT customer_id
+    FROM orders_clean
+    WHERE status = 'delivered' AND promo_code = 'WELCOME20'
+  ) w
+  JOIN customer_orders co ON co.customer_id = w.customer_id
+)
+SELECT
+  p.promo,
+  p.orders_delivered,
+  ROUND(p.avg_subtotal, 2)                                                        AS avg_subtotal_uah,
+  ROUND(100 * (p.avg_subtotal / (SELECT avg_subtotal FROM promo_stats WHERE promo = 'no_promo') - 1), 1)
+                                                                                  AS subtotal_vs_no_promo_pct,
+  ROUND(p.total_discount, 0)                                                      AS total_discount_uah,
+  ROUND(p.rev_per_order, 1)                                                       AS platform_revenue_per_order_uah,
+  r.repeat_share_pct
+FROM promo_stats p
+LEFT JOIN welcome_repeat r ON r.promo = p.promo
+ORDER BY p.orders_delivered DESC;
+</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 390–429 (customer_orders, promo_stats, welcome_repeat, SELECT)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------ СЛАЙД 11 · ПИТАННЯ 7 --------------------- -->
+<section class="slide">
+  <span class="menu-title">Frage 7: A/B-Test Checkout</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 7 / 8 · Neuer Checkout (A/B-Test)</p>
+  <h2>Der neue Checkout steigert die Conversion um 1,22 Prozentpunkte, gesichert ist das aber nur auf iOS</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">+1,22 PP</div>
+      <div class="kpi-label">Prozentpunkte: Conversion von 11,20 % (Control) auf 12,42 % (Treatment), p = 0,0008</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">83 → 70 Sekunden</div><div class="kpi-label">Median der Checkout-Zeit (p &lt; 0,001)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">576,77 → 569,33 UAH</div><div class="kpi-label">Bestellwert: kein signifikanter Unterschied (p = 0,396)</div></div>
+        <div class="kpi-item"><div class="kpi-mid">ca. 390 pro Monat</div><div class="kpi-label">zusätzliche Bestellungen, davon ca. 270 durch iOS</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">Empfehlung</span>
+        <p>Stufenweise einführen: iOS sofort (+2,0 PP, p = 0,0005), Android und Web weitertesten (nicht signifikant). Die Gruppengrößen sind leicht ungleich (p = 0,027): mit dem Produktteam klären.</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Grafik</button>
+        <button class="tab-btn" type="button">Tabelle</button>
+        <button class="tab-btn" type="button">SQL</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Grafik">
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІКИ З PYTHON (ноутбук 01_eda_tests.ipynb)            -->
+        <!-- kf7-python-conversion.png: конверсія за платформою і групою (4.5, 4.8)  -->
+        <!-- kf7-checkout-zeit.png: розподіл часу checkout за групами (4.7)          -->
+        <div class="shots">
+          <img class="shot" src="kf7-python-conversion.png" alt="Python: Conversion nach Plattform und Gruppe">
+          <img class="shot" src="kf7-checkout-zeit.png" alt="Python: Checkout-Zeit nach Gruppe">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+            <div class="tab-panel" data-print-label="Tabelle">
+        <!-- ПОЧАТОК БЛОКУ: ТАБЛИЦЯ (результат SQL KF7 з BigQuery, 2.14.1 і 2.14.2)  -->
+        <div class="shots">
+          <img class="shot" src="kf7-ab-tabelle.png" alt="SQL KF7: Kennzahlen pro Testgruppe und Plattform">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+      </div>
+<div class="tab-panel" data-print-label="SQL-Abfrage">
+<pre class="sql"><code>SELECT
+  COALESCE(device_os, 'all')                                      AS platform,
+  test_group,
+  COUNT(*)                                                        AS sessions,
+  SUM(converted)                                                  AS conversions,
+  ROUND(AVG(converted), 4)                                        AS conversion_rate,
+  ROUND(AVG(IF(converted = 1, order_value_uah, NULL)), 2)         AS avg_order_value_uah,
+  APPROX_QUANTILES(checkout_time_sec, 100)[OFFSET(50)]            AS median_checkout_sec
+FROM `dta_yizha_poruch.ab_test_sessions`
+GROUP BY GROUPING SETS ((test_group), (device_os, test_group))
+ORDER BY platform, test_group;
+</code></pre>
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: SQL (замініть рядок вище разом з дужками ⟦ ⟧)            -->
+        <!-- ЩО ВСТАВИТИ: код з вашого файлу 03_key_questions.sql, рядки 434–444 (весь запит; CTE тут немає)  -->
+        <!-- Дужки ⟦ ⟧ і текст між ними видаліть, вставте код між <code> і </code>.   -->
+        <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;  (напр. &lt;= , &gt;= ).   -->
+        <!-- Порада: щоб слайд був читабельним, вставляйте лише сам запит після CTE   -->
+        <!-- і першим рядком додайте коментар: -- Basis: CTE orders_clean (Folie A1)  -->
+        <!-- КІНЕЦЬ БЛОКУ                                                             -->
+        <!-- ======================================================================= -->
+        <p class="sql-note">Vollständige Abfrage: sql/03_key_questions.sql</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- 12 · ДАШБОРД TABLEAU                                          ≈ 2 хв -->
+<!-- =================================================================== -->
+<section class="slide slide--live" id="dashboardSlide">
+  <span class="menu-title">Dashboard (Tableau)</span>
+
+  <p class="kicker"><span class="pin"></span> Dashboard</p>
+  <h2>Interaktives Dashboard: Wachstum, Lieferung, Kunden und Empfehlungen</h2>
+  <div class="rule"></div>
+  <p class="lead" style="margin-bottom:14px">Vier Dashboards und eine Story mit sieben Folien auf Tableau Public, mit Filtern für Stadt und Zeitraum und Klick-Aktionen. Hier eingebettet: die Story.</p>
+
+  <!-- НЕ ЗМІНЮВАТИ: рамка, яка дає дашборду розмір, коли слайд видимий -->
+  <div id="tableauWrap">
+
+<!-- ПОЧАТОК БЛОКУ: КОД TABLEAU (вставлений дослівно)                     -->
+<!-- Щоб замінити дашборд, видаліть усе між цим коментарем і коментарем   -->
+<!-- КІНЕЦЬ БЛОКУ, і вставте свій код Embed Code з Tableau Public.        -->
+<!-- Новий код має містити id='viz...' — його номер треба вписати і в      -->
+<!-- скрипт нижче (функція fitTableau, рядок з getElementById).           -->
+<div class='tableauPlaceholder' id='viz1796237525517' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DT&#47;DTA_Yizha_Poruch&#47;StoryYizhaPoruch&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='DTA_Yizha_Poruch&#47;StoryYizhaPoruch' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DT&#47;DTA_Yizha_Poruch&#47;StoryYizhaPoruch&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796237525517');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1366px';vizElement.style.height='950px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+<!-- КІНЕЦЬ БЛОКУ -->
+
+  </div>
+  <p class="muted small" style="margin-top:12px">
+    <a class="btn-link" href="https://public.tableau.com/views/DTA_Yizha_Poruch/StoryYizhaPoruch" target="_blank" rel="noopener">Vollständige Story auf Tableau Public öffnen</a>
+    &nbsp; Wenn das Dashboard nicht lädt: Internet prüfen und mit F5 aktualisieren.
+  </p>
+</section>
+
+<!-- =================================================================== -->
+<!-- 13 · PYTHON: EDA, ТЕСТИ І ПРОГНОЗ (питання 8)                  ≈ 1 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Python: Tests und Prognose</span>
+
+  <p class="kicker"><span class="pin"></span> Frage 8 / 8 · Python</p>
+  <h2>Die Tests bestätigen die Muster, und XGBoost halbiert den Fehler der Lieferzeit-Prognose</h2>
+  <div class="rule"></div>
+
+  <div class="q-grid">
+    <div>
+      <div class="kpi-big">4,2 vs. 8,5 Min.</div>
+      <div class="kpi-label">mittlerer Fehler (MAE): Modell vs. heutige Zusage, 51 % genauer</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-item"><div class="kpi-mid">Distanz, Zubereitungszeit, Fahrzeug</div><div class="kpi-label">wichtigste Faktoren; Schnee verlängert die Fahrt mit dem Fahrrad um ca. 10 Min., mit dem Auto um ca. 3</div></div>
+        <div class="kpi-item"><div class="kpi-mid">86 von 300 (29 %)</div><div class="kpi-label">Januar-Bestellungen laut Prognose verspätet; Fahrrad bei Schnee: 87 %</div></div>
+      </div>
+
+      <div class="takeaway">
+        <span class="takeaway-label">EDA und Tests</span>
+        <p>Signifikant bestätigt: Conversion, Wetter, Distanz, Bewertung, FRIDAY15 und Loyalty. Nicht signifikant: Bestellwert im A/B-Test sowie Android und Web. Kausal ist nur der A/B-Test (Folie A3).</p>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab-bar">
+        <button class="tab-btn is-active" type="button">Modellvergleich</button>
+        <button class="tab-btn" type="button">Methode</button>
+      </div>
+      <div class="tab-panel is-active" data-print-label="Modellvergleich">
+        <!-- ======================================================================= -->
+        <!-- ПОЧАТОК БЛОКУ: ГРАФІК (місце для ваших скріншотів)                      -->
+        <!-- ЩО ВСТАВИТИ: з ноутбука 02_model.ipynb:                                 -->
+        <!--   (1) таблиця 5.9 «Modellvergleich» (файл model_comparison.csv:          -->
+        <!--       Mittelwert, Zusage, Linear, Ridge, LASSO, XGBoost) → kf8-modellvergleich.png -->
+        <!--   (2) графік 5.10 «Top-Merkmale XGBoost» (або scatter «Fakt — Prognose» 5.11) → kf8-merkmale.png -->
+        <!-- ЯК: PNG у ТУ САМУ ПАПКУ, назви як у src="..." нижче. Зайву картинку видаліть. -->
+        <!-- ======================================================================= -->
+        <div class="shots">
+          <img class="shot" src="kf8-modellvergleich.png" alt="ВСТАВТЕ: таблиця 5.9 Modellvergleich з 02_model.ipynb">
+          <img class="shot" src="kf8-merkmale.png" alt="ВСТАВТЕ: графік 5.10 Top-Merkmale XGBoost з 02_model.ipynb">
+        </div>
+        <!-- КІНЕЦЬ БЛОКУ -->
+        <p class="muted small" style="margin-top:12px">XGBoost ist besser, weil Wetter und Fahrzeug zusammenwirken: Schnee kostet das Fahrrad +9,7 Min., das Auto +3,4 Min.</p>
+      </div>
+      <div class="tab-panel" data-print-label="Methode">
+        <ul class="clean" style="margin-top:4px">
+          <li>Ziel: <code>delivery_time_min</code>, Regression, nur gelieferte Bestellungen nach der Bereinigung (52.655), Hauptmetrik MAE.</li>
+          <li>Zeitliche Aufteilung: Training bis 30.09.2025 (42.328 Zeilen), Test Oktober bis Dezember 2025; Kreuzvalidierung mit TimeSeriesSplit.</li>
+          <li>Kein Datenleck: <code>prep_time_min</code>, <code>customer_rating</code> und <code>tip_uah</code> sind erst nach der Lieferung bekannt und fehlen im Modell (mit <code>prep_time_min</code> sänke der MAE des linearen Modells von 4,50 auf 3,41, aber die Zeit ist bei der Prognose nicht verfügbar).</li>
+          <li>LASSO setzt 31 von 50 Koeffizienten auf 0, darunter Alter, Geschlecht und Kanal der Kund:innen.</li>
+          <li>Fehleranalyse: MAE in allen Gruppen (Wetter, Fahrzeug, Distanz) 4,1 bis 4,3 Min., kein systematisches Über- oder Unterschätzen.</li>
+          <li>Das Modell macht die Zusage genauer, senkt den Anteil verspäteter Bestellungen aber nicht von selbst.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- 14 · РЕКОМЕНДАЦІЇ ДЛЯ БІЗНЕСУ                                  ≈ 1 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Empfehlungen</span>
+
+  <p class="kicker"><span class="pin"></span> Empfehlungen</p>
+  <h2>Vier Maßnahmen für die Geschäftsführung</h2>
+  <div class="rule"></div>
+
+  <div class="rec-grid">
+    <!-- ПОЧАТОК БЛОКУ: ОДНА РЕКОМЕНДАЦІЯ (скопіюйте, щоб додати ще одну) -->
+    <div class="rec-box">
+      <span class="rec-no">EMPFEHLUNG 1</span>
+      <h3>Verspätungen gezielt senken</h3>
+      <span class="rec-tag">Beleg</span>
+      <p>Stoßzeiten 38,7 % vs. 19,6 % verspätet; Fahrrad bei Schnee: 48,7 Min., 71,8 % verspätet; neue Kurier:innen 45,7 % vs. 25,3 %.</p>
+      <span class="rec-tag">Maßnahme</span>
+      <p>Zu Stoßzeiten (12–13 und 18–20 Uhr) mehr Kurier:innen einplanen, weite Bestellungen bei Schnee nicht an Fahrradkurier:innen vergeben, neue Kurier:innen in Stoßzeiten begleiten.</p>
+    </div>
+    <!-- КІНЕЦЬ БЛОКУ -->
+    <div class="rec-box">
+      <span class="rec-no">EMPFEHLUNG 2</span>
+      <h3>Marketingbudget umschichten</h3>
+      <span class="rec-tag">Beleg</span>
+      <p>TikTok kostet 414 UAH pro Kunde und bringt 348 UAH Einnahmen; Referral bringt 1.590 UAH bei 100 UAH CAC.</p>
+      <span class="rec-tag">Maßnahme</span>
+      <p>Mittel schrittweise von TikTok zu Referral verschieben und dabei beobachten, ob der Kanal die zusätzliche Menge hergibt.</p>
+    </div>
+    <div class="rec-box">
+      <span class="rec-no">EMPFEHLUNG 3</span>
+      <h3>Promo-Codes prüfen</h3>
+      <span class="rec-tag">Beleg</span>
+      <p>Die Codes kosten 659.397 UAH; bei WELCOME20 bleiben nur 41 UAH Plattform-Einnahmen je Bestellung (ohne Code 140 UAH). Ein Effekt auf die Bestellmenge ist nicht belegt.</p>
+      <span class="rec-tag">Maßnahme</span>
+      <p>Vor einer Ausweitung einen kontrollierten Test durchführen, wie beim Checkout.</p>
+    </div>
+    <div class="rec-box">
+      <span class="rec-no">EMPFEHLUNG 4</span>
+      <h3>Lieferzusage mit Zubereitungszeit und Modell</h3>
+      <span class="rec-tag">Beleg</span>
+      <p>Die heutige Zusage hängt nur von der Distanz ab (r = 0,97). Die Zubereitungszeit des Restaurants ist im Modell der zweitwichtigste Faktor; MAE 4,2 vs. 8,5 Min.</p>
+      <span class="rec-tag">Maßnahme</span>
+      <p>Die Zusage aus der Modellprognose ableiten (mit kleinem Puffer) und Restaurants mit langer Zubereitung prüfen: angegebene vs. tatsächliche Zeit.</p>
+    </div>
+  </div>
+
+  <p class="muted small" style="margin-top:16px">Außerdem aus Frage 7: den neuen Checkout stufenweise einführen, iOS sofort, Android und Web gestaffelt (ca. 390 zusätzliche Bestellungen pro Monat).</p>
+</section>
+
+<!-- =================================================================== -->
+<!-- 15 · ОБМЕЖЕННЯ І НАСТУПНІ КРОКИ                              ≈ 0,5 хв -->
+<!-- =================================================================== -->
+<section class="slide">
+  <span class="menu-title">Grenzen und nächste Schritte</span>
+
+  <p class="kicker"><span class="pin"></span> Ehrlich zu den Daten</p>
+  <h2>Was die Daten nicht zeigen und was als Nächstes folgt</h2>
+  <div class="rule"></div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Einschränkungen</h3>
+      <ul class="clean">
+        <li>Gruppenunterschiede sind Zusammenhänge, keine Ursachen; kausal belegt ist nur der A/B-Test.</li>
+        <li>Kundenwert pro Kanal und CAC sind nur näherungsweise vergleichbar; der Januar 2024 (49 % Neukunden) ist ein Artefakt des Datenstarts.</li>
+        <li>Der Unterschied bei neuen Kurier:innen (45,7 % vs. 25,3 %) ist nicht allein der Erfahrung zuzuschreiben.</li>
+        <li>Modell: Tageswetter als Vorhersage, Kurier schon zugewiesen; sehr lange Lieferungen werden eher zu kurz vorhergesagt.</li>
+        <li>A/B-Test: Gruppen leicht ungleich groß; Android und Web nicht signifikant. Es fehlen Wetter (163 Bestellungen) und Fahrzeugtyp (548).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Nächste Schritte</h3>
+      <ul class="clean">
+        <li>Checkout: iOS zuerst ausrollen, Android und Web weitertesten.</li>
+        <li>Promo-Codes und Loyalty in einem kontrollierten Test prüfen.</li>
+        <li>Modell-Zusage in einem kleinen A/B-Test prüfen und regelmäßig neu trainieren.</li>
+        <li>Kanäle und Kurier-Erfahrung mit Signifikanztests absichern.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- 16 · ДЯКУЮ, ПОСИЛАННЯ ТА QR-КОДИ                             ≈ 0,5 хв -->
+<!-- =================================================================== -->
+<section class="slide title-slide">
+  <span class="menu-title">Danke und Links</span>
+
+  <div class="title-left">
+    <p class="kicker"><span class="pin"></span> Danke für Ihre Aufmerksamkeit</p>
+    <h1>Vielen Dank. Ich beantworte gern Ihre Fragen</h1>
+    <div class="rule"></div>
+
+    <div class="title-meta" style="margin-top:6px">
+      <div><b>Autorin</b>Hanna Skrypnyk</div>
+      <div><b>Kontakt</b>skrypnyk.hanna30@gmail.com</div>
+    </div>
+
+    <!-- ПОЧАТОК БЛОКУ: ПОСИЛАННЯ                                          -->
+    <!-- Адреса GitHub стоїть у href="..." (замініть її на свою).          -->
+    <!-- Дужок ⟦ ⟧ у лапки href ставити НЕ МОЖНА.                          -->
+    <!-- Текст, який видно на слайді, міняйте між знаками більше і менше.  -->
+    <p style="margin-top:22px">
+      <a class="link" href="https://github.com/HannaSkrypnyk/final-project" target="_blank" rel="noopener">GitHub-Repository</a>
+    </p>
+    <p>
+      <a class="link" href="https://public.tableau.com/views/DTA_Yizha_Poruch/StoryYizhaPoruch" target="_blank" rel="noopener">Dashboard und Story auf Tableau Public</a>
+    </p>
+    <!-- КІНЕЦЬ БЛОКУ -->
+
+    <!-- ПОЧАТОК БЛОКУ: QR-КОДИ                                            -->
+    <!-- Покладіть дві картинки в ТУ САМУ ПАПКУ, де лежить цей html:       -->
+    <!-- qr-github.png і qr-dashboard.png                                  -->
+    <div class="qr-row">
+      <div class="qr-item"><img class="qr" src="qr-github.png" alt="QR GitHub"><div>GitHub-Repository</div></div>
+      <div class="qr-item"><img class="qr" src="qr-dashboard.png" alt="QR Tableau"><div>Dashboard in Tableau Public</div></div>
+    </div>
+    <!-- КІНЕЦЬ БЛОКУ -->
+
+    <div class="stamp">Bestellung zugestellt</div>
+  </div>
+
+  <!-- НЕ ЗМІНЮВАТИ: декоративна картинка (той самий маршрут, що на титулі) -->
+  <svg class="title-art" viewBox="0 0 360 270" role="img" aria-label="Lieferroute vom Restaurant zum Kunden">
+    <rect x="4" y="4" width="352" height="262" rx="22" fill="#f4f6f8" stroke="#e3e7eb" stroke-width="2"/>
+    <g stroke="#e3e7eb" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M20 70 H340"/><path d="M20 150 H340"/><path d="M20 225 H340"/>
+      <path d="M95 20 V250"/><path d="M200 20 V250"/><path d="M290 20 V250"/>
+    </g>
+    <path d="M62 206 C130 206 120 128 190 128 S270 84 304 66" fill="none" stroke="#2e5a87" stroke-width="4" stroke-linecap="round"/>
+    <g>
+      <rect x="32" y="196" width="48" height="36" rx="4" fill="#2e5a87"/>
+      <path d="M28 196 h56 l-6 -16 h-44 z" fill="#f28e2b"/>
+      <rect x="50" y="210" width="12" height="22" fill="#a9cce3"/>
+    </g>
+    <g transform="translate(304 66)">
+      <path d="M0 22 C-18 2 -18 -20 0 -20 C18 -20 18 2 0 22 Z" fill="#f28e2b"/>
+      <path d="M-6 0 l4 5 l9 -11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+</section>
+
+<!-- =================================================================== -->
+<!-- РЕЗЕРВНІ СЛАЙДИ A1–A3 (у промову не входять)                         -->
+<!-- =================================================================== -->
+
+<!-- ------------------------------ A1 · SQL --------------------------- -->
+<section class="slide slide--tall">
+  <span class="menu-title">A1: SQL-Bereinigung</span>
+
+  <p class="kicker"><span class="pin"></span> Reserve A1 · SQL</p>
+  <h2>Bereinigung in SQL: orders_clean und customers_clean</h2>
+  <div class="rule"></div>
+  <p class="lead">Diese beiden CTEs stehen am Anfang jeder weiteren Abfrage. Sie entfernen Duplikate und unmögliche Werte, vereinheitlichen Schreibweisen und ergänzen Stadt, Datum, Plattform-Einnahmen und Verspätung.</p>
+
+  <pre class="sql"><code>-- dedup + orders_clean
+WITH dedup AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_datetime) AS rn
+  FROM `dta_yizha_poruch.orders`
+),
+orders_clean AS (
+  SELECT d.* EXCEPT (rn),
+         r.city,
+         DATE(d.order_datetime)        AS order_date,
+         LOWER(TRIM(d.payment_method)) AS payment_clean,
+         ABS(d.discount_uah)           AS discount_clean,
+         CASE WHEN d.status = 'delivered'
+              THEN d.subtotal_uah * r.commission_rate + d.delivery_fee_uah - ABS(d.discount_uah)
+         END                           AS platform_revenue,
+         CASE WHEN d.status = 'delivered'
+              THEN IF(d.delivery_time_min &gt; d.promised_time_min, 1, 0)
+         END                           AS is_late
+  FROM dedup d
+  JOIN `dta_yizha_poruch.restaurants` r ON r.restaurant_id = d.restaurant_id
+  WHERE d.rn = 1
+    AND d.distance_km &gt; 0 AND d.distance_km &lt;= 50
+    AND (d.delivery_time_min IS NULL OR d.delivery_time_min BETWEEN 0 AND 300)
+),
+
+-- customers_dedup + customers_clean
+WITH  customers_dedup AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY signup_date) AS rn
+  FROM `dta_yizha_poruch.customers`
+),
+customers_clean AS (
+  SELECT
+    customer_id, signup_date,
+    CASE
+      WHEN LOWER(TRIM(city)) IN ('kyiv', 'kiev')       THEN 'Kyiv'
+      WHEN LOWER(TRIM(city)) IN ('odesa', 'odessa')    THEN 'Odesa'
+      WHEN LOWER(TRIM(city)) IN ('kharkiv', 'kharkov') THEN 'Kharkiv'
+      WHEN LOWER(TRIM(city)) IN ('lviv', 'lvov')       THEN 'Lviv'
+      WHEN LOWER(TRIM(city)) IN ('dnipro', 'dnepr')    THEN 'Dnipro'
+      ELSE TRIM(city)
+    END                                   AS city,
+    IF(age BETWEEN 16 AND 90, age, NULL)  AS age,
+    COALESCE(gender, 'unknown')           AS gender,
+    acquisition_channel, device_os, loyalty_member
+  FROM customers_dedup
+  WHERE rn = 1
+),
+</code></pre>
+  <!-- ======================================================================= -->
+  <!-- ПОЧАТОК БЛОКУ: SQL ОЧИЩЕННЯ (замініть рядок вище разом з дужками ⟦ ⟧)     -->
+  <!-- ЩО ВСТАВИТИ: з 03_key_questions.sql:                                    -->
+  <!--   orders_clean:    рядки 2–23   (dedup + orders_clean)                  -->
+  <!--   customers_clean: рядки 293–313 (customers_dedup + customers_clean)    -->
+  <!-- Вставте обидва фрагменти один за одним між <code> і </code>.            -->
+  <!-- ВАЖЛИВО: < пишіть як &lt;  і  > пишіть як &gt;                          -->
+  <!-- (у рядках 21 і 16 є знаки > і <=, замініть їх на &gt; і &lt;=).         -->
+  <!-- КІНЕЦЬ БЛОКУ                                                            -->
+  <!-- ======================================================================= -->
+  <p class="sql-note">Die ausgeführten Abfragen stehen in sql/02_quality_checks.sql und sql/03_key_questions.sql.</p>
+</section>
+
+<!-- ------------------------------ A2 · ЯКІСТЬ ДАНИХ ------------------ -->
+<section class="slide">
+  <span class="menu-title">A2: Datenqualität</span>
+
+  <p class="kicker"><span class="pin"></span> Reserve A2 · Bereinigung</p>
+  <h2>Probleme in den Rohdaten und die Entscheidung dazu</h2>
+  <div class="rule"></div>
+
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Problem</th><th class="num">Zeilen</th><th>Entscheidung</th></tr></thead>
+      <tbody>
+        <tr><td>Doppelte order_id in orders (vollständige Kopien)</td><td class="num">140</td><td>entfernen</td></tr>
+        <tr><td>Doppelte customer_id in customers (vollständige Kopien)</td><td class="num">25</td><td>entfernen</td></tr>
+        <tr><td>payment_method: 16 Schreibweisen statt 4</td><td class="num">600</td><td>LOWER(TRIM())</td></tr>
+        <tr><td>customers.city: 18 Schreibweisen statt 5</td><td class="num">212</td><td>LOWER(TRIM()) und Zuordnung (Kiev → Kyiv, Odessa → Odesa, Kharkov → Kharkiv, Lvov → Lviv, Dnepr → Dnipro)</td></tr>
+        <tr><td>discount_uah &lt; 0 (Vorzeichenfehler, total_uah stimmt nach ABS)</td><td class="num">6</td><td>ABS(discount_uah)</td></tr>
+        <tr><td>distance_km = 0</td><td class="num">12</td><td>Bestellung entfernen</td></tr>
+        <tr><td>distance_km &gt; 50 (max. 392,24)</td><td class="num">8</td><td>Bestellung entfernen</td></tr>
+        <tr><td>delivery_time_min &lt; 0</td><td class="num">4</td><td>Bestellung entfernen</td></tr>
+        <tr><td>delivery_time_min &gt; 300 (max. 890)</td><td class="num">15</td><td>Bestellung entfernen</td></tr>
+        <tr><td>age unmöglich (&lt; 16 oder &gt; 90)</td><td class="num">6</td><td>auf leer setzen, Kunde bleibt</td></tr>
+        <tr><td>age fehlt</td><td class="num">382</td><td>leer belassen</td></tr>
+        <tr><td>gender fehlt</td><td class="num">563</td><td>durch unknown ersetzen</td></tr>
+        <tr><td>Wetter fehlt (12 Kombinationen Stadt/Datum)</td><td class="num">163 Bestellungen</td><td>Bestellungen behalten (LEFT JOIN)</td></tr>
+        <tr><td>vehicle_type fehlt (4 Kurier:innen)</td><td class="num">548 gelieferte Bestellungen</td><td>durch unknown ersetzen, Bestellungen behalten</td></tr>
+        <tr><td>Normal leer: courier_id (nur storniert), prep_time_min und delivery_time_min (nur storniert), cancel_reason (nur bei Stornierung), promo_code (ohne Code), customer_rating (nicht jeder bewertet)</td><td class="num">344 · 2.249 · 52.829 · 44.091 · 31.447</td><td>beibehalten</td></tr>
+        <tr class="is-key"><td>Ergebnis</td><td class="num">54.899 · 7.000</td><td>Bestellungen und Kunden nach der Bereinigung (Google-Tabelle: 54.938 Bestellungen, 52.694 gelieferte; SQL, Python, Tableau: 52.655 gelieferte)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin-top:10px">Zeilenzahlen aus der Rohtabelle, inklusive Duplikate. Änderungsprotokoll: Blatt changes_db der Google-Tabelle; SQL-Prüfungen: sql/02_quality_checks.sql.</p>
+</section>
+
+<!-- ------------------------------ A3 · ТЕСТИ І МОДЕЛІ ---------------- -->
+<section class="slide slide--tall">
+  <span class="menu-title">A3: Tests und Modelle</span>
+
+  <p class="kicker"><span class="pin"></span> Reserve A3 · Python</p>
+  <h2>Statistische Tests und Modellvergleich im Detail</h2>
+  <div class="rule"></div>
+
+  <h3>Tests (α = 0,05; für die drei Plattform-Tests Bonferroni α = 0,0167)</h3>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Frage</th><th>Test</th><th>Ergebnis</th><th class="num">p-Wert</th><th>Fazit</th></tr></thead>
+      <tbody>
+        <tr><td>Conversion Checkout</td><td>χ²-Test (2×2)</td><td>11,20 % → 12,42 %, χ² = 11,31</td><td class="num">0,0008</td><td>signifikant: Checkout steigert die Conversion</td></tr>
+        <tr><td>Bestellwert Checkout</td><td>Welch-t-Test</td><td>576,77 → 569,33 UAH</td><td class="num">0,396</td><td>nicht signifikant</td></tr>
+        <tr><td>Checkout-Zeit</td><td>Mann–Whitney</td><td>Median 83 → 70 Sek.</td><td class="num">&lt; 0,001</td><td>signifikant: schneller</td></tr>
+        <tr><td>Conversion iOS</td><td>χ², Bonferroni</td><td>+2,02 Prozentpunkte</td><td class="num">0,0005</td><td>signifikant</td></tr>
+        <tr><td>Conversion Android</td><td>χ², Bonferroni</td><td>+0,47 Prozentpunkte</td><td class="num">0,40</td><td>nicht signifikant</td></tr>
+        <tr><td>Conversion Web</td><td>χ², Bonferroni</td><td>+1,27 Prozentpunkte</td><td class="num">0,18</td><td>nicht signifikant</td></tr>
+        <tr><td>Bewertung verspätet vs. pünktlich</td><td>Mann–Whitney (einseitig)</td><td>3,35 vs. 4,51</td><td class="num">&lt; 0,001</td><td>signifikant: verspätet schlechter bewertet</td></tr>
+        <tr><td>Wetter und Lieferzeit</td><td>ANOVA und Kruskal–Wallis</td><td>F = 457, H = 1.040; η² = 0,025</td><td class="num">&lt; 0,001</td><td>signifikant, Effekt klein</td></tr>
+        <tr><td>Wetter und Stornierung</td><td>χ²-Test</td><td>χ² = 82,4; Cramérs V = 0,04</td><td class="num">&lt; 0,001</td><td>signifikant, Zusammenhang schwach</td></tr>
+        <tr><td>Distanz und Lieferzeit</td><td>Pearson und Spearman</td><td>r = 0,58; ρ = 0,49; ca. +3,8 Min. je km</td><td class="num">–</td><td>deutlicher positiver Zusammenhang</td></tr>
+        <tr><td>FRIDAY15: Warenkorb</td><td>Welch-t-Test (einseitig)</td><td>623,7 vs. 590,5 UAH (+5,6 %)</td><td class="num">&lt; 0,001</td><td>signifikant, aber Zusammenhang, keine Ursache</td></tr>
+        <tr><td>Loyalty: Bestellhäufigkeit</td><td>Mann–Whitney (einseitig)</td><td>9,3 vs. 7,0 Bestellungen je Kunde</td><td class="num">&lt; 0,001</td><td>signifikant, aber Selbstselektion</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin:8px 0 18px">Übersicht der Tests; vollständige Tabelle: tests_summary.csv (Notebook 01_eda_tests.ipynb).</p>
+
+  <h3>Modellvergleich (Training bis 30.09.2025, Test Oktober bis Dezember 2025)</h3>
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead><tr><th>Modell</th><th class="num">MAE Kreuzvalidierung</th><th class="num">MAE Test</th><th class="num">RMSE Test</th><th class="num">R² Test</th></tr></thead>
+      <tbody>
+        <tr><td>Mittelwert</td><td class="num">8,876</td><td class="num">8,945</td><td class="num">11,703</td><td class="num">−0,000</td></tr>
+        <tr><td>heutige Zusage (promised_time_min)</td><td class="num">8,476</td><td class="num">8,533</td><td class="num">10,651</td><td class="num">0,172</td></tr>
+        <tr><td>Lineare Regression</td><td class="num">4,544</td><td class="num">4,499</td><td class="num">5,807</td><td class="num">0,754</td></tr>
+        <tr><td>Ridge</td><td class="num">4,536</td><td class="num">4,496</td><td class="num">5,812</td><td class="num">0,753</td></tr>
+        <tr><td>LASSO</td><td class="num">4,535</td><td class="num">4,494</td><td class="num">5,810</td><td class="num">0,754</td></tr>
+        <tr class="is-key"><td>XGBoost</td><td class="num">4,250</td><td class="num">4,175</td><td class="num">5,313</td><td class="num">0,794</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin-top:8px">XGBoost liegt 4,36 Min. (51 %) unter dem Fehler der heutigen Zusage. Ridge (α = 316) und LASSO (α = 0,0215) bringen bei 42.328 Zeilen und 50 Merkmalen kaum etwas gegenüber der linearen Regression.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===================================================================
+   НЕ ЗМІНЮВАТИ: меню зліва, перемикання слайдів, вкладки,
+   розмір дашборда Tableau, свайп на телефоні
+   =================================================================== */
+(function () {
+  var slides   = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var menu     = document.getElementById('menu');
+  var counter  = document.getElementById('counter');
+  var bar      = document.getElementById('progressBar');
+  var prevBtn  = document.getElementById('prevBtn');
+  var nextBtn  = document.getElementById('nextBtn');
+  var pdfBtn   = document.getElementById('pdfBtn');
+  var sidebar  = document.getElementById('sidebar');
+  var menuBtn  = document.getElementById('menuBtn');
+  var backdrop = document.getElementById('backdrop');
+  var items    = [];
+  var current  = 0;
+  var busy     = false;   /* захист від нескінченного циклу подій resize */
+
+  /* --- будуємо меню зліва з назв, які лежать на самих слайдах --- */
+  slides.forEach(function (slide, i) {
+    var holder = slide.querySelector('.menu-title');
+    var name   = holder ? holder.textContent.trim() : '';
+    if (!name) name = 'Folie ' + (i + 1);
+
+    /* резервні слайди (назва починається з A1, A2, A3) отримують заголовок "Reserve" */
+    if (/^A\d:/.test(name) && !menu.querySelector('.menu-sep')) {
+      var sep = document.createElement('div');
+      sep.className = 'menu-sep';
+      sep.textContent = 'Reserve';
+      menu.appendChild(sep);
+    }
+
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'menu-item';
+    if (/^A\d:/.test(name)) {
+      item.appendChild(document.createTextNode(name));
+    } else {
+      item.innerHTML = '<b>' + (i + 1) + '.</b> ';
+      item.appendChild(document.createTextNode(name));
+    }
+    item.addEventListener('click', function () { show(i); closeMenu(); });
+
+    menu.appendChild(item);
+    items.push(item);
+  });
+
+  /* --- розмір дашборда Tableau: висота = 0,62 від ширини контейнера --- */
+  function fitTableau() {
+    var wrap = document.getElementById('tableauWrap');
+    if (!wrap) return;
+    var holder = wrap.querySelector('.tableauPlaceholder');
+    if (!holder) return;
+    var W = wrap.getBoundingClientRect().width;
+    if (W < 300) return;                      /* слайд ще не має розміру */
+
+    var NW = 1366, NH = 950;                  /* природний розмір Story: ширина, висота (з вкладками) */
+    var k  = Math.min(1, W / NW);             /* стискаємо рівно на всю ширину слайда */
+
+    holder.style.width  = NW + 'px';
+    holder.style.height = NH + 'px';
+    holder.style.transformOrigin = '0 0';
+    holder.style.transform = 'scale(' + k + ')';
+    wrap.style.height = Math.round(NH * k) + 'px';
+
+    var els = holder.querySelectorAll('object, iframe');
+    for (var i = 0; i < els.length; i++) {
+      els[i].style.width  = NW + 'px';
+      els[i].style.height = NH + 'px';
+    }
+    busy = true;
+    window.dispatchEvent(new Event('resize'));
+    setTimeout(function () { busy = false; }, 0);
+  }
+  function isLive(sl) { return sl && (sl.id === 'dashboardSlide' || sl.id === 'kf1Slide'); }
+
+  /* --- показати слайд --- */
+  function show(i) {
+    if (i < 0) i = 0;
+    if (i > slides.length - 1) i = slides.length - 1;
+
+    for (var n = 0; n < slides.length; n++) {
+      if (n === i) { slides[n].classList.add('is-active'); items[n].classList.add('is-active'); }
+      else         { slides[n].classList.remove('is-active'); items[n].classList.remove('is-active'); }
+    }
+    current = i;
+    counter.textContent = (i + 1) + '/' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === slides.length - 1);
+
+    if (items[i].scrollIntoView) items[i].scrollIntoView({ block: 'nearest' });
+    window.scrollTo(0, 0);
+
+    if (isLive(slides[i])) {
+      fitTableau();
+      setTimeout(fitTableau, 400);     /* ще раз, коли Tableau вже намалював себе */
+      setTimeout(fitTableau, 1500);    /* і ще раз на повільному інтернеті */
+    }
+  }
+
+  /* --- меню на вузькому екрані --- */
+  function openMenu()  { sidebar.classList.add('is-open');    backdrop.classList.add('is-open'); }
+  function closeMenu() { sidebar.classList.remove('is-open'); backdrop.classList.remove('is-open'); }
+
+  menuBtn.addEventListener('click', function () {
+    if (sidebar.classList.contains('is-open')) closeMenu(); else openMenu();
+  });
+  backdrop.addEventListener('click', closeMenu);
+
+  prevBtn.addEventListener('click', function () { show(current - 1); });
+  nextBtn.addEventListener('click', function () { show(current + 1); });
+  pdfBtn.addEventListener('click', function () { window.print(); });
+
+  /* --- клавіатура --- */
+  document.addEventListener('keydown', function (e) {
+    var tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); show(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); show(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); show(slides.length - 1);
+    } else if (e.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  /* --- свайп на телефоні (не спрацьовує всередині блоків SQL і дашборда) --- */
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function (e) {
+    if (e.target.closest && e.target.closest('pre, #tableauWrap, #tableauWrap1, .table-wrap')) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) show(current + 1); else show(current - 1);
+    }
+  }, { passive: true });
+
+  /* --- вкладки (Grafik / SQL) --- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target;
+    while (btn && btn !== document && !(btn.classList && btn.classList.contains('tab-btn'))) {
+      btn = btn.parentNode;
+    }
+    if (!btn || btn === document) return;
+
+    var wrap = btn;
+    while (wrap && !(wrap.classList && wrap.classList.contains('tabs'))) wrap = wrap.parentNode;
+    if (!wrap) return;
+
+    var btns   = wrap.querySelectorAll('.tab-btn');
+    var panels = wrap.querySelectorAll('.tab-panel');
+    var idx    = Array.prototype.indexOf.call(btns, btn);
+
+    for (var i = 0; i < btns.length; i++) {
+      if (i === idx) { btns[i].classList.add('is-active'); }
+      else           { btns[i].classList.remove('is-active'); }
+    }
+    for (var j = 0; j < panels.length; j++) {
+      if (j === idx) { panels[j].classList.add('is-active'); }
+      else           { panels[j].classList.remove('is-active'); }
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (busy) return;
+    if (window.innerWidth > 900) closeMenu();
+    if (isLive(slides[current])) fitTableau();
+  });
+
+  /* перед друком даємо дашборду розмір сторінки */
+  window.addEventListener('beforeprint', fitTableau);
+
+  show(0);
+})();
+</script>
+
+</body>
+</html>
