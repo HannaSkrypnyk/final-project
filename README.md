@@ -1,7 +1,5 @@
 # YizhaPoruch: Analyse eines Lieferdienstes
 
-Abschlussprojekt der Weiterbildung zur Datenanalystin bei der DT Akademie.
-
 ## Aufgabe
 
 Gegeben sind die Daten des fiktiven Lieferdienstes «YizhaPoruch» (fünf Städte in der Ukraine, 01.01.2024 – 31.12.2025). Das Projekt beantwortet acht Fragen der Geschäftsführung: Wachstum und Geld (CEO), Lieferzeit und Kurier:innen (Betrieb), Kanäle und Promo-Codes (Marketing) sowie den neuen Checkout (Produktteam).
