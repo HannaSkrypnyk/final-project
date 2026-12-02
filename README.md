@@ -4,7 +4,7 @@ Abschlussprojekt der Weiterbildung zur Datenanalystin bei der DT Akademie.
 
 ## Aufgabe
 
-Gegeben sind die Daten des fiktiven Lieferdienstes «ЇжаПоруч» (fünf Städte in der Ukraine, 01.01.2024 – 31.12.2025). Das Projekt beantwortet acht Fragen der Geschäftsführung: Wachstum und Geld (CEO), Lieferzeit und Kurier:innen (Betrieb), Kanäle und Promo-Codes (Marketing) sowie den neuen Checkout (Produktteam).
+Gegeben sind die Daten des fiktiven Lieferdienstes «YizhaPoruch» (fünf Städte in der Ukraine, 01.01.2024 – 31.12.2025). Das Projekt beantwortet acht Fragen der Geschäftsführung: Wachstum und Geld (CEO), Lieferzeit und Kurier:innen (Betrieb), Kanäle und Promo-Codes (Marketing) sowie den neuen Checkout (Produktteam).
 
 **Kurz gesagt:** Der GMV wuchs 2025 um 60,8 % bei stabilem Durchschnittsbon (ca. 600 UAH) und 40,6 % mehr aktiven Kunden, aber 28,9 % der gelieferten Bestellungen kommen später als zugesagt. Der neue Checkout steigert die Conversion signifikant, und ein XGBoost-Modell halbiert den Fehler der Lieferzeit-Prognose gegenüber der heutigen Zusage.
 
