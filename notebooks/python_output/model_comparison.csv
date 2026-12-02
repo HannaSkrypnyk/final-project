@@ -1,0 +1,7 @@
+Modell,CV-MAE (Min.),MAE Test (Min.),RMSE Test (Min.),R² Test,Bias Test (Min.)
+Mittelwert (Baseline),8.8764,8.9448,11.7033,-0.0001,0.108
+promised_time_min (Baseline),8.4755,8.5333,10.6507,0.1717,4.4916
+Lineare Regression,4.5437,4.4989,5.8073,0.7538,-0.1946
+Ridge,4.5362,4.4959,5.8121,0.7534,-0.1922
+LASSO,4.5349,4.4938,5.8099,0.7535,-0.2447
+XGBoost,4.2497,4.1749,5.3128,0.7939,0.0181
