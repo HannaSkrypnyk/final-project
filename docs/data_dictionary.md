@@ -1,6 +1,6 @@
 # Datenwörterbuch
 
-Datensatz des fiktiven Lieferdienstes «ЇжаПоруч» (fünf Städte in der Ukraine, Zeitraum 01.01.2024 – 31.12.2025). Alle Geldbeträge sind in ukrainischen Hrywnja (UAH). Die Beziehungen zwischen den Tabellen zeigt das ER-Diagramm [`er_diagram.png`](er_diagram.png).
+Datensatz des fiktiven Lieferdienstes «YizhaPoruch» (fünf Städte in der Ukraine, Zeitraum 01.01.2024 – 31.12.2025). Alle Geldbeträge sind in ukrainischen Hrywnja (UAH). Die Beziehungen zwischen den Tabellen zeigt das ER-Diagramm [`er_diagram.png`](er_diagram.png).
 
 Die Rohdaten sind bewusst „roh“: Sie enthalten Duplikate, Lücken, Schreibfehler und unmögliche Werte. Wie sie bereinigt wurden, steht im [README](../README.md) (Abschnitt „Daten“) und in [`sql/02_quality_checks.sql`](../sql/02_quality_checks.sql).
 
