@@ -1,6 +1,0 @@
-channel,customers,orders_per_customer,revenue_per_customer_uah,cac_uah,revenue_to_cac_ratio,net_per_customer_uah
-referral,875,13.18,1590.0,100.0,15.9,1490.0
-organic,2108,9.53,1178.0,0.0,,1178.0
-google_ads,1529,7.82,958.0,403.0,2.38,555.0
-instagram,1519,5.54,666.0,366.0,1.82,300.0
-tiktok,969,3.0,348.0,414.0,0.84,-66.0
