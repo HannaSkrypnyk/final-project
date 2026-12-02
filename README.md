@@ -8,7 +8,7 @@ Gegeben sind die Daten des fiktiven Lieferdienstes «YizhaPoruch» (fünf Städt
 
 ## Daten
 
-Neun Tabellen mit 55.078 Bestellungen, 7.025 Kunden, 186 Restaurants, 375 Kurier:innen, 5 Städten, Wetter pro Tag und Stadt, Marketingausgaben, 32.000 Sitzungen des A/B-Tests und 300 neuen Bestellungen für die Prognose. Beschreibung aller Spalten: [`docs/data\_dictionary.md`](docs/data_dictionary.md), Beziehungen zwischen den Tabellen: [`docs/er\_diagram.png`](docs/er_diagram.png). Die Rohdaten enthalten Fehler, die vor der Analyse bereinigt wurden (Zeilenzahlen aus der Rohtabelle, inklusive Duplikate):
+Neun Tabellen mit 55.078 Bestellungen, 7.025 Kunden, 186 Restaurants, 375 Kurier:innen, 5 Städten, Wetter pro Tag und Stadt, Marketingausgaben, 32.000 Sitzungen des A/B-Tests und 300 neuen Bestellungen für die Prognose. Beschreibung aller Spalten: [`docs/data_dictionary.md`](docs/data_dictionary.md), Beziehungen zwischen den Tabellen: [`docs/er\_diagram.png`](docs/er_diagram.png). Die Rohdaten enthalten Fehler, die vor der Analyse bereinigt wurden (Zeilenzahlen aus der Rohtabelle, inklusive Duplikate):
 
 |Problem|Zeilen|Entscheidung|
 |-|-|-|
