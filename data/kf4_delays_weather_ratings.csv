@@ -1,0 +1,13 @@
+topic,grp,n_orders,value
+avg_rating_by_delay,1) on time,16803,4.51
+avg_rating_by_delay,2) up to 10 min late,5315,3.45
+avg_rating_by_delay,3) 10-20 min late,1208,3.07
+avg_rating_by_delay,4) over 20 min late,212,2.56
+cancel_rate_pct_by_weather,clear,26140,3.96
+cancel_rate_pct_by_weather,cloudy,14463,3.55
+cancel_rate_pct_by_weather,rain,9379,4.04
+cancel_rate_pct_by_weather,snow,4754,6.5
+cancel_reason_share_pct,courier_not_found,344,15.3
+cancel_reason_share_pct,customer_changed_mind,918,40.9
+cancel_reason_share_pct,long_wait,653,29.1
+cancel_reason_share_pct,restaurant_closed,329,14.7

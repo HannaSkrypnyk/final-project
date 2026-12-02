@@ -1,0 +1,9 @@
+platform,test_group,sessions,conversions,conversion_rate,avg_order_value_uah,median_checkout_sec
+Android,control,7042,817,0.116,578.27,83.0
+Android,treatment,7267,877,0.1207,576.06,70.0
+Web,control,2138,195,0.0912,547.43,83.0
+Web,treatment,2195,228,0.1039,553.41,70.0
+all,control,15802,1770,0.112,576.77,83.0
+all,treatment,16198,2012,0.1242,569.33,70.0
+iOS,control,6622,758,0.1145,582.69,83.0
+iOS,treatment,6736,907,0.1346,566.82,70.0
